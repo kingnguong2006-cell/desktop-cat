@@ -23,16 +23,15 @@
       -webkit-backdrop-filter: blur(16px);
       border-radius: 32px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
-      padding: 36px 40px;
+      padding: 32px 36px;
       display: flex;
-      gap: 40px;
-      align-items: center;
-      max-width: 820px;
+      gap: 36px;
+      align-items: flex-start;
+      max-width: 860px;
       width: 100%;
       border: 1px solid rgba(255, 255, 255, 0.4);
     }
 
-    /* 左側 */
     .left {
       display: flex;
       flex-direction: column;
@@ -40,26 +39,43 @@
       min-width: 220px;
     }
 
-    .cat-img {
-      width: 200px;
-      height: auto;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: transform 0.25s ease;
-      filter: drop-shadow(0 12px 20px rgba(0,0,0,0.12));
+    .cat-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 130px;
+      height: 130px;
     }
-    .cat-img:active {
-      transform: scale(0.96) rotate(-3deg);
+
+    .cat-emoji {
+      font-size: 110px;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,0.1));
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .cat-emoji.floating {
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      25% { transform: translate3d(0, -8px, 0) rotate(-3deg); }
+      50% { transform: translate3d(0, -4px, 0) rotate(2deg); }
+      75% { transform: translate3d(0, -10px, 0) rotate(-2deg); }
     }
 
     .speech {
-      margin-top: 18px;
+      margin-top: 14px;
       background: #fff8f0;
-      border-radius: 20px;
-      padding: 14px 18px;
-      font-size: 14.5px;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 14px;
       color: #5d4037;
-      max-width: 220px;
+      max-width: 230px;
       text-align: center;
       line-height: 1.5;
       box-shadow: 0 6px 16px rgba(0,0,0,0.06);
@@ -75,17 +91,111 @@
       border-bottom-color: #fff8f0;
     }
 
-    /* 右側 */
+    .cat-selector {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      max-width: 240px;
+    }
+
+    .cat-option {
+      font-size: 26px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.6);
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    .cat-option:hover {
+      background: rgba(255,255,255,0.9);
+      transform: scale(1.1);
+    }
+    .cat-option.active {
+      border-color: #f0a04b;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(240,160,75,0.3);
+    }
+
     .right {
       flex: 1;
-      min-width: 280px;
+      min-width: 300px;
     }
 
     h1 {
       font-size: 18px;
       color: #3d3d3d;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 600;
+    }
+
+    .timer-box {
+      background: rgba(255,255,255,0.75);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    .timer-display {
+      font-size: 42px;
+      font-weight: 700;
+      text-align: center;
+      color: #333;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .timer-controls button {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-start { background: #81c784; color: white; }
+    .btn-pause { background: #ffd54f; color: #333; }
+    .btn-reset { background: #e0e0e0; color: #555; }
+
+    .timer-controls button:hover {
+      transform: translateY(-1px);
+    }
+
+    .timer-set {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #555;
+      flex-wrap: wrap;
+    }
+
+    .timer-set input {
+      width: 56px;
+      padding: 6px 6px;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 15px;
+      background: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
 
     .pip-btn {
@@ -94,17 +204,13 @@
       color: white;
       border: none;
       border-radius: 16px;
-      padding: 14px;
+      padding: 13px;
       font-size: 15px;
       font-weight: 500;
       cursor: pointer;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
       box-shadow: 0 6px 18px rgba(240, 160, 75, 0.35);
       transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
     .pip-btn:hover {
       transform: translateY(-2px);
@@ -117,17 +223,25 @@
       box-shadow: none;
     }
 
+    .tip {
+      font-size: 12.5px;
+      color: #666;
+      margin-bottom: 16px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
     .input-area {
       display: flex;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     input[type="text"] {
       flex: 1;
-      padding: 13px 18px;
+      padding: 12px 16px;
       border: none;
-      border-radius: 16px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.92);
       font-size: 15px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.06);
@@ -141,8 +255,8 @@
       background: #f0a04b;
       color: white;
       border: none;
-      border-radius: 16px;
-      padding: 0 20px;
+      border-radius: 14px;
+      padding: 0 18px;
       font-size: 15px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(240, 160, 75, 0.3);
@@ -153,11 +267,11 @@
     li {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       background: rgba(255, 255, 255, 0.92);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 10px;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 9px;
       box-shadow: 0 3px 10px rgba(0,0,0,0.05);
       font-size: 15px;
       animation: fadeIn 0.3s ease;
@@ -176,8 +290,8 @@
     }
 
     .dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       margin-left: auto;
       flex-shrink: 0;
@@ -186,75 +300,262 @@
     .empty {
       text-align: center;
       color: #888;
-      font-size: 14.5px;
-      padding: 30px 0;
+      font-size: 14px;
+      padding: 24px 0;
     }
 
     .footer {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 12px;
       color: #999;
       text-align: center;
     }
 
-    .tip {
-      font-size: 12.5px;
-      color: #666;
-      margin-top: 8px;
-      text-align: center;
-      line-height: 1.5;
-    }
-
     @media (max-width: 640px) {
-      .panel { flex-direction: column; gap: 28px; padding: 28px 24px; }
-      .cat-img { width: 160px; }
+      .panel { flex-direction: column; gap: 24px; padding: 24px 20px; }
+      .cat-emoji { font-size: 96px; }
     }
   </style>
 </head>
 <body>
   <div class="panel">
-    <!-- 左側小貓 -->
     <div class="left">
-      <img src="cat.png" alt="小貓" class="cat-img" id="catImg" onclick="shakeCat()">
+      <div class="cat-wrap" id="catWrap">
+        <div class="cat-emoji floating" id="catEmoji" onclick="shakeCat()">🐱</div>
+      </div>
       <div class="speech" id="speech">今天有什麼任務還沒完成呀？</div>
+      <div class="cat-selector" id="catSelector"></div>
     </div>
 
-    <!-- 右側 -->
     <div class="right">
-      <h1>待辦清單</h1>
+      <h1>待辦清單 + 倒數計時</h1>
 
-      <!-- 核心功能按鈕 -->
+      <div class="timer-box">
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+        <div class="timer-controls">
+          <button class="btn-start" onclick="startTimer()">開始</button>
+          <button class="btn-pause" onclick="pauseTimer()">暫停</button>
+          <button class="btn-reset" onclick="resetTimer()">重置</button>
+        </div>
+        <div class="timer-set">
+          設定
+          <input type="number" id="timerHours" value="0" min="0" max="99">
+          小時
+          <input type="number" id="timerMinutes" value="0" min="0" max="59">
+          分鐘
+        </div>
+      </div>
+
       <button class="pip-btn" id="pipBtn" onclick="openPipWindow()">
         📌 彈出置頂小視窗
       </button>
       <div class="tip" id="pipTip">點擊後會浮在桌面角落，切換視窗也不會被蓋住<br>（需使用桌面版 Chrome 或 Edge）</div>
 
-      <div class="input-area" style="margin-top: 20px;">
+      <div class="input-area">
         <input type="text" id="taskInput" placeholder="輸入任務後按 Enter...">
         <button class="add-btn" onclick="addTask()">新增</button>
       </div>
 
       <ul id="taskList"></ul>
-      <div class="footer">任務自動儲存於瀏覽器 · 關掉重開還在</div>
+      <div class="footer">任務與小貓選擇都會自動儲存</div>
     </div>
   </div>
 
   <script>
+    const catOptions = ['🐱', '😺', '😸', '😹', '😻', '😼', '😽', '🙀', '😿', '😾'];
+
+    // 每個表情對應的台詞：催促 / 緊張 / 誇獎 / 鼓勵 / 提早完成
+    const catMoodMessages = {
+      '🐱': {
+        urge: '喵，差不多該開始處理下一件事囉。',
+        nervous: '時間悄悄在走呢，我們專心一點吧。',
+        praise: '做得很好喔，小貓默默替你拍拍手。',
+        encourage: '不用著急，照著自己的步調慢慢來。',
+        early: (t) => `哇，提早 ${t} 完成了！可以好好休息一下囉～`
+      },
+      '😺': {
+        urge: '元氣時間到！快動起來把任務吃掉吧～',
+        nervous: '哇，時間快不夠囉，深呼吸衝一下！',
+        praise: '超棒的喵！今天的你閃閃發光！',
+        encourage: '加油加油，我一直在這裡陪著你呢！',
+        early: (t) => `太厲害啦！居然提早 ${t} 完成，元氣滿分！`
+      },
+      '😸': {
+        urge: '嘿嘿，別發呆啦！快點一起衝刺吧！',
+        nervous: '心跳加快啦！最後關頭一起拼一下！',
+        praise: '耶～大成功！主子開心到要跳起來了！',
+        encourage: '這點小事交給你一定沒問題，衝呀！',
+        early: (t) => `耶！提早 ${t} 收工啦，這速度簡直像飛的一樣！`
+      },
+      '😹': {
+        urge: '別滑手機笑啦，再不開始我就要笑你囉～',
+        nervous: '哎呀呀要來不及啦，快快快手腳動起來！',
+        praise: '喵哈哈哈，也太厲害了吧，給你大拇指！',
+        encourage: '放輕鬆～笑著笑著任務就解決掉啦！',
+        early: (t) => `喵哈哈哈！提早 ${t} 完成，你也太猛了吧！`
+      },
+      '😻': {
+        urge: '人家想看你認真的樣子嘛～快開始好不好？',
+        nervous: '嗚哇時間好緊，快點讓我崇拜你一下啦！',
+        praise: '最喜歡你了！超強超棒，給你蹭蹭一百下 💖',
+        encourage: '你做什麼都超厲害的，小貓無條件支持你！',
+        early: (t) => `提早 ${t} 就做完啦！主子眼睛冒愛心，超崇拜你 💖`
+      },
+      '😼': {
+        urge: '哼，還不快去做？別想偷懶啊。',
+        nervous: '喂，時間不多囉，你該不會要慌了吧？',
+        praise: '哼哼…勉強算你表現不錯啦，本喵很滿意。',
+        encourage: '這點難度而已，以你的實力隨便就搞定了。',
+        early: (t) => `哼哼，提早 ${t} 搞定，不愧是本喵看上的人！`
+      },
+      '😽': {
+        urge: '乖乖，親一下就去把任務完成好嗎？',
+        nervous: '呼嚕呼嚕別慌，抓緊時間我們一起做～',
+        praise: '好棒喔！獎勵你一個愛的親親跟抱抱！',
+        encourage: '辛苦了，有我陪著你，一定會順利完成的。',
+        early: (t) => `提早 ${t} 完成囉！獎勵你一個大大的親親跟蹭蹭～`
+      },
+      '🙀': {
+        urge: '哇啊！還愣著幹嘛，快點動手啦！',
+        nervous: '喵嗚不得了！！時間真的快要來不及了！',
+        praise: '天哪！你居然這麼快就搞定了，太神了吧！',
+        encourage: '別被數量嚇到！我們一件一件解決就對了！',
+        early: (t) => `喵嗚！？居然提早 ${t} 就做完了，太神了吧！！`
+      },
+      '😿': {
+        urge: '嗚…你可以先去做任務嗎，不然我好擔心…',
+        nervous: '時間剩好少…小貓的手手都在發抖了…',
+        praise: '你好厲害喔，終於完成一件了，抱抱你…',
+        encourage: '我知道有點累，再撐一下下好不好？',
+        early: (t) => `嗚哇你好棒…提早 ${t} 就完成了，快來抱抱休息吧…`
+      },
+      '😾': {
+        urge: '哼！不准再拖了，現在立刻去做任務！',
+        nervous: '都什麼時候了！再不抓緊本喵真的要哈氣囉！',
+        praise: '總算完成了！看在你這麼認真的份上原諒你！',
+        encourage: '不准認輸！本喵命令你拿出實力把它解決！',
+        early: (t) => `哼！居然提早 ${t} 做完，算你表現得還不錯啦！`
+      }
+    };
+
+    const moodKeys = ['urge', 'nervous', 'praise', 'encourage'];
+    const catMoodIndex = {};
+
+    const catWrapEl = document.getElementById('catWrap');
+    const catEmojiEl = document.getElementById('catEmoji');
+    const speech = document.getElementById('speech');
     const taskList = document.getElementById('taskList');
     const taskInput = document.getElementById('taskInput');
-    const speech = document.getElementById('speech');
-    const catImg = document.getElementById('catImg');
+    const catSelector = document.getElementById('catSelector');
     const pipBtn = document.getElementById('pipBtn');
     const pipTip = document.getElementById('pipTip');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerHoursInput = document.getElementById('timerHours');
+    const timerMinutesInput = document.getElementById('timerMinutes');
 
     let tasks = JSON.parse(localStorage.getItem('catTasks') || '[]');
-    const colors = ['#81c784', '#ffd54f', '#ff8a65', '#64b5f6', '#ba68c8', '#4db6ac'];
+    let selectedCat = localStorage.getItem('selectedCat') || '🐱';
 
-    // 檢查是否支援 Document Picture-in-Picture
+    // 倒數計時初始時間為 00:00:00
+    let totalSeconds = 0;
+    let remainingSeconds = 0;
+    let timerInterval = null;
+    let isRunning = false;
+
+    let tempSpeechText = '';
+    let tempSpeechTimeout = null;
+    let isMainHoverTracking = false;
+
+    const colors = ['#81c784', '#ffd54f', '#ff8a65', '#64b5f6', '#ba68c8', '#4db6ac'];
+    let moveInterval = null;
+    let mainCatController = null;
+
     if (!('documentPictureInPicture' in window)) {
       pipBtn.disabled = true;
       pipBtn.textContent = '目前瀏覽器不支援置頂小視窗';
       pipTip.textContent = '請使用桌面版 Chrome 或 Edge 開啟此功能';
+    }
+
+    // 固定顯示 HH:MM:SS 格式（例如 00:00:00）
+    function formatTimer(seconds) {
+      const hrs = Math.floor(seconds / 3600);
+      const mins = Math.floor((seconds % 3600) / 60);
+      const secs = seconds % 60;
+      return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function formatRemainingLabel(seconds) {
+      const hrs = Math.floor(seconds / 3600);
+      const mins = Math.floor((seconds % 3600) / 60);
+      if (hrs > 0 && mins > 0) return `${hrs} 小時 ${mins} 分鐘`;
+      if (hrs > 0) return `${hrs} 小時`;
+      if (mins >= 1) return `${mins} 分鐘`;
+      return `${seconds} 秒`;
+    }
+
+    function showTempSpeech(text, duration = 3500) {
+      tempSpeechText = text;
+      if (tempSpeechTimeout) clearTimeout(tempSpeechTimeout);
+      updateMood();
+      tempSpeechTimeout = setTimeout(() => {
+        tempSpeechText = '';
+        updateMood();
+      }, duration);
+    }
+
+    function showCatMoodMessage(cat, type = null) {
+      const moods = catMoodMessages[cat] || catMoodMessages['🐱'];
+      if (type && moods[type]) {
+        showTempSpeech(moods[type], 3500);
+        return;
+      }
+      const idx = catMoodIndex[cat] || 0;
+      const key = moodKeys[idx % moodKeys.length];
+      catMoodIndex[cat] = idx + 1;
+      showTempSpeech(moods[key], 3500);
+    }
+
+    function showEarlyPraise(savedSeconds) {
+      const moods = catMoodMessages[selectedCat] || catMoodMessages['🐱'];
+      const timeLabel = formatRemainingLabel(savedSeconds);
+      const msg = typeof moods.early === 'function'
+        ? moods.early(timeLabel)
+        : `提早 ${timeLabel} 完成啦！超棒的喵！`;
+      showTempSpeech(msg, 5000);
+    }
+
+    function initCatSelector() {
+      catSelector.innerHTML = '';
+      catOptions.forEach(cat => {
+        const btn = document.createElement('div');
+        btn.className = 'cat-option' + (cat === selectedCat ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => selectCat(cat);
+        catSelector.appendChild(btn);
+      });
+      if (catEmojiEl.textContent !== selectedCat) {
+        catEmojiEl.textContent = selectedCat;
+      }
+    }
+
+    function selectCat(cat) {
+      selectedCat = cat;
+      localStorage.setItem('selectedCat', cat);
+      if (catEmojiEl.textContent !== cat) {
+        catEmojiEl.textContent = cat;
+      }
+      initCatSelector();
+      showCatMoodMessage(cat);
+    }
+
+    function nextCatExpression() {
+      const currentIndex = catOptions.indexOf(selectedCat);
+      const nextIndex = (currentIndex + 1) % catOptions.length;
+      selectCat(catOptions[nextIndex]);
+    }
+
+    function showPraise() {
+      showCatMoodMessage(selectedCat, 'praise');
     }
 
     function save() {
@@ -263,16 +564,116 @@
     }
 
     function updateMood() {
-      const count = tasks.length;
-      if (count === 0) {
-        speech.textContent = '太棒了！目前沒有未完成的任務，可以休息一下～';
-      } else if (count <= 2) {
-        speech.textContent = `還有 ${count} 件任務喔，一起慢慢做～`;
-      } else if (count <= 5) {
-        speech.textContent = `任務有點多了耶……要不要先完成一件？`;
-      } else {
-        speech.textContent = `哇塞……已經 ${count} 件了，小貓開始有點焦慮…`;
+      if (tempSpeechText) {
+        speech.textContent = tempSpeechText;
+        return;
       }
+
+      const moods = catMoodMessages[selectedCat] || catMoodMessages['🐱'];
+      const count = tasks.length;
+      let message = '';
+
+      if (isRunning) {
+        if (remainingSeconds <= 60) {
+          message = moods.nervous;
+        } else if (remainingSeconds <= 300) {
+          message = `還剩 ${formatRemainingLabel(remainingSeconds)}｜${moods.encourage}`;
+        } else {
+          message = `倒數中…還有 ${formatRemainingLabel(remainingSeconds)}`;
+        }
+      } else {
+        if (count === 0) {
+          message = '太棒了！目前沒有未完成的任務，可以休息一下～';
+        } else if (count <= 2) {
+          message = `還有 ${count} 件任務｜${moods.encourage}`;
+        } else if (count <= 5) {
+          message = `還有 ${count} 件任務｜${moods.urge}`;
+        } else {
+          message = `已經 ${count} 件了｜${moods.nervous}`;
+        }
+      }
+      speech.textContent = message;
+    }
+
+    function updateTimerDisplay() {
+      timerDisplay.textContent = formatTimer(remainingSeconds);
+
+      if (remainingSeconds <= 60 && isRunning) {
+        timerDisplay.style.color = '#e53935';
+      } else {
+        timerDisplay.style.color = '#333';
+      }
+      updateMood();
+    }
+
+    function getConfiguredSeconds(hrsVal, minsVal) {
+      const hrs = Math.max(0, Math.min(99, parseInt(hrsVal, 10) || 0));
+      const mins = Math.max(0, Math.min(59, parseInt(minsVal, 10) || 0));
+      return { hrs, mins, seconds: hrs * 3600 + mins * 60 };
+    }
+
+    function setTimerDuration(hrsVal, minsVal) {
+      const { hrs, mins, seconds } = getConfiguredSeconds(hrsVal, minsVal);
+      timerHoursInput.value = hrs;
+      timerMinutesInput.value = mins;
+      clearInterval(timerInterval);
+      isRunning = false;
+      totalSeconds = seconds;
+      remainingSeconds = totalSeconds;
+      updateTimerDisplay();
+    }
+
+    function startTimer() {
+      if (isRunning) return;
+
+      if (remainingSeconds === totalSeconds || remainingSeconds <= 0) {
+        const { hrs, mins, seconds } = getConfiguredSeconds(timerHoursInput.value, timerMinutesInput.value);
+        timerHoursInput.value = hrs;
+        timerMinutesInput.value = mins;
+        totalSeconds = seconds;
+        remainingSeconds = totalSeconds;
+      }
+
+      if (remainingSeconds <= 0) {
+        showTempSpeech('請先設定小時或分鐘再開始喔～', 2800);
+        return;
+      }
+
+      isRunning = true;
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          isRunning = false;
+          remainingSeconds = 0;
+          updateTimerDisplay();
+          speech.textContent = '時間到了！！快回來看看～';
+          if (Notification.permission === 'granted') {
+            new Notification('小貓提醒', { body: '時間到了！休息一下或檢查任務吧～' });
+          }
+        }
+      }, 1000);
+      updateTimerDisplay();
+    }
+
+    function pauseTimer() {
+      if (!isRunning) return;
+      clearInterval(timerInterval);
+      isRunning = false;
+      updateMood();
+    }
+
+    // 重置後歸零為 00:00:00
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      timerHoursInput.value = 0;
+      timerMinutesInput.value = 0;
+      totalSeconds = 0;
+      remainingSeconds = 0;
+      updateTimerDisplay();
     }
 
     function render() {
@@ -283,11 +684,21 @@
         tasks.forEach((task, index) => {
           const li = document.createElement('li');
           const color = colors[index % colors.length];
-          li.innerHTML = `
-            <input type="checkbox" onchange="completeTask(${index})">
-            <span>${task}</span>
-            <div class="dot" style="background:${color}"></div>
-          `;
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.onchange = () => completeTask(index);
+
+          const span = document.createElement('span');
+          span.textContent = task;
+
+          const dot = document.createElement('div');
+          dot.className = 'dot';
+          dot.style.background = color;
+
+          li.appendChild(checkbox);
+          li.appendChild(span);
+          li.appendChild(dot);
           taskList.appendChild(li);
         });
       }
@@ -304,138 +715,589 @@
 
     function completeTask(index) {
       tasks.splice(index, 1);
+
+      const finishedEarly = tasks.length === 0 && remainingSeconds > 0 && remainingSeconds < totalSeconds;
+      const savedSeconds = remainingSeconds;
+
+      if (tasks.length === 0 && isRunning) {
+        pauseTimer();
+      }
       save();
+
+      if (finishedEarly) {
+        showEarlyPraise(savedSeconds);
+        if (mainCatController) mainCatController.triggerBounce();
+      } else {
+        showPraise();
+      }
     }
 
     function shakeCat() {
-      catImg.style.transform = 'scale(1.07) rotate(-4deg)';
-      setTimeout(() => catImg.style.transform = '', 280);
+      if (mainCatController) mainCatController.triggerBounce();
+      showCatMoodMessage(selectedCat);
     }
 
-    // ========== 核心：彈出置頂小視窗 ==========
+    function startCatAutonomousMove() {
+      if (moveInterval) clearInterval(moveInterval);
+      moveInterval = setInterval(() => {
+        if (!isMainHoverTracking && Math.random() > 0.7 && mainCatController) {
+          mainCatController.triggerBounce();
+        }
+      }, 4500);
+    }
+
+    function bindMouseFollow(win, doc, wrapEl, catEl, { maxDistance = 180, maxOffset = 14, onStateChange } = {}) {
+      let targetX = 0, targetY = 0, targetR = 0, targetS = 1;
+      let currX = 0, currY = 0, currR = 0, currS = 1;
+      let bounce = 0;
+      let isTracking = false;
+      let rafId = null;
+
+      const animate = () => {
+        const ease = 0.16;
+        currX += (targetX - currX) * ease;
+        currY += (targetY - currY) * ease;
+        currR += (targetR - currR) * ease;
+        currS += (targetS - currS) * ease;
+        bounce *= 0.82;
+        if (Math.abs(bounce) < 0.002) bounce = 0;
+
+        const scale = currS + bounce * 0.22;
+        const rot = currR - bounce * 12;
+        catEl.style.transform = `translate3d(${currX.toFixed(2)}px, ${currY.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+
+        const settled =
+          bounce === 0 &&
+          Math.abs(targetX - currX) < 0.05 &&
+          Math.abs(targetY - currY) < 0.05 &&
+          Math.abs(targetR - currR) < 0.05 &&
+          Math.abs(targetS - currS) < 0.002;
+
+        if (!isTracking && settled) {
+          rafId = null;
+          catEl.style.transform = '';
+          catEl.style.animation = '';
+          catEl.classList.add('floating');
+          if (onStateChange) onStateChange(false);
+          return;
+        }
+
+        rafId = win.requestAnimationFrame(animate);
+      };
+
+      const startLoop = () => {
+        if (rafId === null) {
+          catEl.style.transition = 'none';
+          catEl.style.animation = 'none';
+          catEl.classList.remove('floating');
+          rafId = win.requestAnimationFrame(animate);
+        }
+      };
+
+      const handleMove = (e) => {
+        const rect = wrapEl.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const dx = e.clientX - centerX;
+        const dy = e.clientY - centerY;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance < maxDistance && distance > 0) {
+          if (!isTracking) {
+            isTracking = true;
+            if (onStateChange) onStateChange(true);
+          }
+          const strength = (maxDistance - distance) / maxDistance;
+          targetX = (dx / distance) * maxOffset * strength;
+          targetY = (dy / distance) * maxOffset * strength;
+          targetR = Math.max(-8, Math.min(8, (dx / maxDistance) * 14));
+          targetS = 1 + strength * 0.06;
+          startLoop();
+        } else if (isTracking) {
+          isTracking = false;
+          targetX = 0;
+          targetY = 0;
+          targetR = 0;
+          targetS = 1;
+          startLoop();
+        }
+      };
+
+      const handleLeave = () => {
+        if (isTracking) {
+          isTracking = false;
+          targetX = 0;
+          targetY = 0;
+          targetR = 0;
+          targetS = 1;
+          startLoop();
+        }
+      };
+
+      doc.addEventListener('mousemove', handleMove, { passive: true });
+      doc.addEventListener('mouseleave', handleLeave);
+
+      return {
+        triggerBounce() {
+          bounce = 1;
+          startLoop();
+        },
+        destroy() {
+          doc.removeEventListener('mousemove', handleMove);
+          doc.removeEventListener('mouseleave', handleLeave);
+          if (rafId !== null) {
+            win.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+      };
+    }
+
+    // 橫向置頂小視窗
     async function openPipWindow() {
       try {
         const pipWindow = await documentPictureInPicture.requestWindow({
-          width: 300,
-          height: 420
+          width: 490,
+          height: 350
         });
 
-        // 複製樣式到小視窗
-        [...document.styleSheets].forEach(styleSheet => {
-          try {
-            const cssRules = [...styleSheet.cssRules].map(rule => rule.cssText).join('');
-            const style = document.createElement('style');
-            style.textContent = cssRules;
-            pipWindow.document.head.appendChild(style);
-          } catch (e) {}
-        });
-
-        // 小視窗的內容
-        pipWindow.document.body.innerHTML = `
-          <div style="
+        const style = pipWindow.document.createElement('style');
+        style.textContent = `
+          * { box-sizing: border-box; }
+          body {
+            margin: 0;
             background: #b8b4ac;
-            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+            display: flex;
+            align-items: center;
+            padding: 12px 14px;
+            height: 100vh;
+            gap: 14px;
+            overflow: hidden;
+          }
+          .pip-left {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px 16px;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
-          ">
-            <img src="${catImg.src}" style="width: 140px; border-radius: 16px; cursor: pointer; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));" id="pipCat">
-            <div id="pipSpeech" style="
-              margin-top: 14px;
-              background: #fff8f0;
-              border-radius: 16px;
-              padding: 12px 14px;
-              font-size: 13.5px;
-              color: #5d4037;
-              text-align: center;
-              line-height: 1.45;
-              max-width: 240px;
-              box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            "></div>
+            min-width: 112px;
+          }
+          .pip-cat-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 82px;
+            height: 82px;
+          }
+          .pip-cat {
+            font-size: 64px;
+            line-height: 1;
+            cursor: pointer;
+            user-select: none;
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+          }
+          .pip-cat.floating {
+            animation: float 3.5s ease-in-out infinite;
+          }
+          @keyframes float {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+            25% { transform: translate3d(0, -5px, 0) rotate(-3deg); }
+            50% { transform: translate3d(0, -2px, 0) rotate(2deg); }
+            75% { transform: translate3d(0, -6px, 0) rotate(-2deg); }
+          }
+          .pip-speech {
+            margin-top: 6px;
+            background: #fff8f0;
+            border-radius: 12px;
+            padding: 6px 10px;
+            font-size: 12px;
+            color: #5d4037;
+            text-align: center;
+            line-height: 1.4;
+            max-width: 124px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+          }
+          .pip-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-width: 0;
+            gap: 12px;
+          }
+          .pip-timer-card {
+            background: rgba(255, 255, 255, 0.52);
+            border-radius: 14px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            flex-shrink: 0;
+          }
+          .pip-task-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: rgba(255, 255, 255, 0.52);
+            border-radius: 14px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+          }
+          .pip-timer {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1.05;
+            color: #333;
+            text-align: center;
+            margin-bottom: 8px;
+            font-variant-numeric: tabular-nums;
+          }
+          .pip-controls {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+          }
+          .pip-controls button {
+            border: none;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+          }
+          .pip-start { background: #81c784; color: white; }
+          .pip-pause { background: #ffd54f; color: #333; }
+          .pip-reset { background: #e0e0e0; color: #555; }
+          .pip-time-set {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            margin-left: 2px;
+            font-size: 12px;
+            color: #444;
+          }
+          .pip-time-set input {
+            width: 38px;
+            padding: 4px 4px;
+            border: none;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 12px;
+            background: rgba(255,255,255,0.92);
+            outline: none;
+          }
+          .pip-set-btn {
+            background: #f0a04b;
+            color: white;
+            padding: 4px 8px !important;
+          }
+          .pip-add-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+          }
+          .pip-add-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 6px 10px;
+            border: none;
+            border-radius: 9px;
+            background: rgba(255,255,255,0.92);
+            font-size: 12.5px;
+            outline: none;
+          }
+          .pip-add-btn {
+            background: #f0a04b;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 0 11px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+          }
+          .pip-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+          }
+          .pip-task-list {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 2px;
+          }
+          .pip-task {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,0.92);
+            border-radius: 9px;
+            padding: 6px 9px;
+            margin-bottom: 5px;
+            font-size: 12.5px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+          }
+          .pip-toggle-btn {
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            padding: 5px 8px;
+            margin-top: 2px;
+            background: rgba(255,255,255,0.75);
+            color: #5d4037;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+          }
+          .pip-toggle-btn:hover {
+            background: rgba(255,255,255,0.95);
+          }
+          .pip-empty {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            padding: 8px 0;
+          }
+        `;
+        pipWindow.document.head.appendChild(style);
 
-            <div style="width: 100%; margin-top: 18px;">
-              <div style="font-size: 14px; font-weight: 600; color: #333; margin-bottom: 10px; text-align: center;">未完成任務</div>
-              <ul id="pipTaskList" style="list-style: none;"></ul>
+        pipWindow.document.body.innerHTML = `
+          <div class="pip-left">
+            <div class="pip-cat-wrap" id="pipCatWrap">
+              <div class="pip-cat floating" id="pipCat">${selectedCat}</div>
+            </div>
+            <div class="pip-speech" id="pipSpeech"></div>
+          </div>
+          <div class="pip-right">
+            <div class="pip-timer-card">
+              <div class="pip-timer" id="pipTimer">00:00:00</div>
+              <div class="pip-controls">
+                <button class="pip-start" id="pipStart">開始</button>
+                <button class="pip-pause" id="pipPause">暫停</button>
+                <button class="pip-reset" id="pipReset">重置</button>
+                <div class="pip-time-set">
+                  <input type="number" id="pipHours" min="0" max="99" value="${timerHoursInput.value || 0}">
+                  <span>時</span>
+                  <input type="number" id="pipMinutes" min="0" max="59" value="${timerMinutesInput.value || 0}">
+                  <span>分</span>
+                  <button class="pip-set-btn" id="pipSetTime">設定</button>
+                </div>
+              </div>
+            </div>
+            <div class="pip-task-card">
+              <div class="pip-add-row">
+                <input type="text" id="pipTaskInput" placeholder="新增任務...">
+                <button class="pip-add-btn" id="pipAddTask">+</button>
+              </div>
+              <div class="pip-title" id="pipTitle">未完成任務</div>
+              <div class="pip-task-list" id="pipTaskList"></div>
             </div>
           </div>
         `;
 
-        // 更新小視窗內容的函式
+        const pipHoursEl = pipWindow.document.getElementById('pipHours');
+        const pipMinutesEl = pipWindow.document.getElementById('pipMinutes');
+        const pipTaskInputEl = pipWindow.document.getElementById('pipTaskInput');
+
+        const applyPipDuration = () => {
+          setTimerDuration(pipHoursEl.value, pipMinutesEl.value);
+          pipHoursEl.value = timerHoursInput.value;
+          pipMinutesEl.value = timerMinutesInput.value;
+          updatePipContent();
+        };
+
+        pipWindow.document.getElementById('pipStart').onclick = () => window.startTimer();
+        pipWindow.document.getElementById('pipPause').onclick = () => window.pauseTimer();
+        pipWindow.document.getElementById('pipReset').onclick = () => {
+          window.resetTimer();
+          pipHoursEl.value = 0;
+          pipMinutesEl.value = 0;
+          updatePipContent();
+        };
+        pipWindow.document.getElementById('pipSetTime').onclick = applyPipDuration;
+        pipHoursEl.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') applyPipDuration();
+        });
+        pipMinutesEl.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') applyPipDuration();
+        });
+
+        const addPipTask = () => {
+          const text = pipTaskInputEl.value.trim();
+          if (!text) return;
+          tasks.push(text);
+          pipTaskInputEl.value = '';
+          save();
+          updatePipContent();
+        };
+
+        pipWindow.document.getElementById('pipAddTask').onclick = addPipTask;
+        pipTaskInputEl.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') addPipTask();
+        });
+
+        const pipCatWrapEl = pipWindow.document.getElementById('pipCatWrap');
+        const pipCatEl = pipWindow.document.getElementById('pipCat');
+        const pipCatController = bindMouseFollow(pipWindow, pipWindow.document, pipCatWrapEl, pipCatEl, {
+          maxDistance: 150,
+          maxOffset: 10
+        });
+
+        let lastTaskSnapshot = '';
+        let isTasksExpanded = false;
+
         function updatePipContent() {
+          if (pipWindow.closed) return;
+
           const pipSpeech = pipWindow.document.getElementById('pipSpeech');
           const pipTaskList = pipWindow.document.getElementById('pipTaskList');
+          const pipTimer = pipWindow.document.getElementById('pipTimer');
+          const pipTitle = pipWindow.document.getElementById('pipTitle');
           const count = tasks.length;
 
-          if (count === 0) {
-            pipSpeech.textContent = '目前沒有任務，可以休息囉～';
-          } else if (count <= 2) {
-            pipSpeech.textContent = `還有 ${count} 件任務，加油！`;
-          } else {
-            pipSpeech.textContent = `還有 ${count} 件任務喔…`;
+          if (pipCatEl.textContent !== selectedCat) {
+            pipCatEl.textContent = selectedCat;
           }
 
-          pipTaskList.innerHTML = '';
-          if (tasks.length === 0) {
-            pipTaskList.innerHTML = '<div style="text-align:center;color:#888;font-size:13px;padding:16px 0;">目前沒有任務 ✨</div>';
+          const titleText = count > 0 ? `未完成任務（${count}）` : '未完成任務';
+          if (pipTitle.textContent !== titleText) {
+            pipTitle.textContent = titleText;
+          }
+
+          const timerStr = formatTimer(remainingSeconds);
+          if (pipTimer.textContent !== timerStr) {
+            pipTimer.textContent = timerStr;
+          }
+          pipTimer.style.color = (remainingSeconds <= 60 && isRunning) ? '#e53935' : '#333';
+
+          const moods = catMoodMessages[selectedCat] || catMoodMessages['🐱'];
+          let speechText = '';
+          if (tempSpeechText) {
+            speechText = tempSpeechText;
+          } else if (isRunning) {
+            if (remainingSeconds <= 60) {
+              speechText = moods.nervous;
+            } else {
+              speechText = `還有 ${formatRemainingLabel(remainingSeconds)}`;
+            }
           } else {
-            tasks.forEach((task, index) => {
-              const li = pipWindow.document.createElement('li');
-              li.style.cssText = `
-                display: flex; align-items: center; gap: 10px;
-                background: rgba(255,255,255,0.92); border-radius: 12px;
-                padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-              `;
-              li.innerHTML = `
-                <input type="checkbox" style="width:16px;height:16px;accent-color:#f0a04b;cursor:pointer;">
-                <span>${task}</span>
-              `;
-              li.querySelector('input').onchange = () => {
-                tasks.splice(index, 1);
-                save();
-                updatePipContent(); // 同步更新小視窗
-              };
-              pipTaskList.appendChild(li);
-            });
+            speechText = count === 0 ? '目前沒任務～' : `還有 ${count} 件任務`;
+          }
+          if (pipSpeech.textContent !== speechText) {
+            pipSpeech.textContent = speechText;
+          }
+
+          if (tasks.length <= 3) {
+            isTasksExpanded = false;
+          }
+
+          const currentSnapshot = JSON.stringify({ tasks, isTasksExpanded });
+          if (currentSnapshot !== lastTaskSnapshot) {
+            lastTaskSnapshot = currentSnapshot;
+            pipTaskList.innerHTML = '';
+
+            if (tasks.length === 0) {
+              pipTaskList.innerHTML = '<div class="pip-empty">目前沒有任務 ✨</div>';
+            } else {
+              const visibleTasks = (tasks.length > 3 && !isTasksExpanded) ? tasks.slice(0, 3) : tasks;
+
+              visibleTasks.forEach((task, index) => {
+                const div = pipWindow.document.createElement('div');
+                div.className = 'pip-task';
+
+                const checkbox = pipWindow.document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.style.cssText = 'width:14px;height:14px;accent-color:#f0a04b;cursor:pointer;flex-shrink:0;';
+                checkbox.onchange = () => {
+                  const willFinishEarly = tasks.length === 1 && remainingSeconds > 0 && remainingSeconds < totalSeconds;
+                  completeTask(index);
+                  if (willFinishEarly) {
+                    pipCatController.triggerBounce();
+                  }
+                  updatePipContent();
+                };
+
+                const span = pipWindow.document.createElement('span');
+                span.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+                span.textContent = task;
+
+                div.appendChild(checkbox);
+                div.appendChild(span);
+                pipTaskList.appendChild(div);
+              });
+
+              if (tasks.length > 3) {
+                const toggleBtn = pipWindow.document.createElement('button');
+                toggleBtn.className = 'pip-toggle-btn';
+                toggleBtn.textContent = isTasksExpanded
+                  ? '▲ 收合任務'
+                  : `▼ 展開剩餘 ${tasks.length - 3} 項`;
+                toggleBtn.onclick = () => {
+                  isTasksExpanded = !isTasksExpanded;
+                  updatePipContent();
+                };
+                pipTaskList.appendChild(toggleBtn);
+              }
+            }
           }
         }
 
         updatePipContent();
 
-        // 點擊小視窗的小貓也能互動
-        pipWindow.document.getElementById('pipCat').onclick = () => {
-          const cat = pipWindow.document.getElementById('pipCat');
-          cat.style.transform = 'scale(1.08) rotate(-4deg)';
-          setTimeout(() => cat.style.transform = '', 280);
+        pipCatEl.onclick = () => {
+          nextCatExpression();
+          if (pipCatEl.textContent !== selectedCat) {
+            pipCatEl.textContent = selectedCat;
+          }
+          pipCatController.triggerBounce();
+          updatePipContent();
         };
 
-        // 當主頁面任務更新時，也更新小視窗（簡單輪詢）
         const syncInterval = setInterval(() => {
           if (pipWindow.closed) {
             clearInterval(syncInterval);
+            pipCatController.destroy();
             return;
           }
           updatePipContent();
-        }, 1000);
+        }, 400);
 
-        // 小視窗關閉時清理
         pipWindow.addEventListener('pagehide', () => {
           clearInterval(syncInterval);
+          pipCatController.destroy();
         });
 
       } catch (error) {
-        alert('無法開啟置頂小視窗，請確認你使用的是桌面版 Chrome 或 Edge，並允許彈出視窗。');
+        alert('無法開啟置頂小視窗，請確認你使用的是桌面版 Chrome 或 Edge。');
         console.error(error);
       }
     }
+
+    window.startTimer = startTimer;
+    window.pauseTimer = pauseTimer;
+    window.resetTimer = resetTimer;
 
     taskInput.addEventListener('keypress', (e) => {
       if (e.key === 'Enter') addTask();
     });
 
+    mainCatController = bindMouseFollow(window, document, catWrapEl, catEmojiEl, {
+      maxDistance: 220,
+      maxOffset: 18,
+      onStateChange: (tracking) => { isMainHoverTracking = tracking; }
+    });
+
+    initCatSelector();
+    updateTimerDisplay();
     render();
+    startCatAutonomousMove();
+
+    if (Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
   </script>
 </body>
 </html>
