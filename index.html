@@ -27,7 +27,7 @@
       display: flex;
       gap: 36px;
       align-items: flex-start;
-      max-width: 860px;
+      max-width: 900px;
       width: 100%;
       border: 1px solid rgba(255, 255, 255, 0.4);
     }
@@ -36,7 +36,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 220px;
+      min-width: 240px;
+      max-width: 264px;
     }
 
     .cat-wrap {
@@ -55,6 +56,19 @@
       filter: drop-shadow(0 10px 16px rgba(0,0,0,0.1));
       will-change: transform;
       transform: translate3d(0, 0, 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 120px;
+      height: 120px;
+    }
+
+    .cat-emoji img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      display: block;
     }
 
     .cat-emoji.floating {
@@ -75,11 +89,13 @@
       padding: 12px 16px;
       font-size: 14px;
       color: #5d4037;
-      max-width: 230px;
+      max-width: 244px;
+      width: 100%;
       text-align: center;
       line-height: 1.5;
       box-shadow: 0 6px 16px rgba(0,0,0,0.06);
       position: relative;
+      min-height: 46px;
     }
     .speech::after {
       content: "";
@@ -97,7 +113,7 @@
       flex-wrap: wrap;
       gap: 7px;
       justify-content: center;
-      max-width: 240px;
+      max-width: 244px;
     }
 
     .cat-option {
@@ -121,6 +137,199 @@
       border-color: #f0a04b;
       background: #fff;
       box-shadow: 0 4px 12px rgba(240,160,75,0.3);
+    }
+
+    .cat-upload-area {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 244px;
+    }
+
+    .upload-btn, .reset-cat-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .upload-btn {
+      background: rgba(255, 255, 255, 0.85);
+      color: #5d4037;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      font-weight: 500;
+    }
+    .upload-btn:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    .reset-cat-btn {
+      background: rgba(224, 224, 224, 0.8);
+      color: #555;
+      font-size: 12px;
+    }
+    .reset-cat-btn:hover {
+      background: rgba(210, 210, 210, 0.95);
+    }
+
+    /* 自訂圖片：雙性格設定與目前情緒狀態 */
+    .persona-box {
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 14px;
+      padding: 10px 11px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .persona-box.visible {
+      display: flex;
+    }
+    .persona-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .persona-label {
+      font-size: 11.5px;
+      color: #5d4037;
+      font-weight: 600;
+    }
+    .persona-select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 9px;
+      background: #fff;
+      color: #3d3d3d;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+    .mood-status {
+      font-size: 12px;
+      color: #6d4c41;
+      background: rgba(240, 160, 75, 0.14);
+      padding: 6px 9px;
+      border-radius: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mood-status strong {
+      color: #d97706;
+    }
+    .mood-rule-hint {
+      font-size: 11px;
+      color: #777;
+      line-height: 1.45;
+    }
+
+    /* 已儲存的自訂圖片庫 */
+    .saved-gallery-box {
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .saved-gallery-box.has-items {
+      display: flex;
+    }
+    .saved-gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #5d4037;
+      font-weight: 500;
+    }
+    .clear-all-btn {
+      border: none;
+      background: transparent;
+      color: #999;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+    }
+    .clear-all-btn:hover {
+      color: #e53935;
+      background: rgba(229, 57, 53, 0.08);
+    }
+    .saved-gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-start;
+    }
+    .saved-thumb {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      background:
+        linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e5e5 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
+      background-size: 10px 10px;
+      background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+      background-color: #fff;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      transition: all 0.2s;
+    }
+    .saved-thumb:hover {
+      transform: scale(1.06);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .saved-thumb.active {
+      border-color: #f0a04b;
+      box-shadow: 0 3px 10px rgba(240,160,75,0.38);
+    }
+    .saved-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .thumb-del-btn {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: #e57373;
+      color: #fff;
+      font-size: 12px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .thumb-del-btn:hover {
+      background: #d32f2f;
+      transform: scale(1.12);
     }
 
     .right {
@@ -311,9 +520,167 @@
       text-align: center;
     }
 
+    /* 去背編輯彈窗 */
+    .bg-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 38, 35, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .bg-modal.open {
+      display: flex;
+    }
+    .bg-modal-card {
+      background: #f6f4f0;
+      border-radius: 24px;
+      padding: 22px 24px;
+      width: 100%;
+      max-width: 560px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bg-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bg-modal-header h2 {
+      font-size: 17px;
+      color: #3d3d3d;
+      font-weight: 600;
+    }
+    .bg-close-btn {
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      color: #777;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .bg-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tool-btn {
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #444;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .tool-btn:hover {
+      background: #fff7ed;
+      border-color: #f0a04b;
+    }
+    .tool-btn.active {
+      background: #f0a04b;
+      color: #fff;
+      border-color: #f0a04b;
+    }
+    .tool-btn.auto-btn {
+      background: #5c6bc0;
+      color: #fff;
+      border-color: #5c6bc0;
+    }
+    .tool-btn.auto-btn:hover {
+      background: #4e5db2;
+    }
+    .bg-sliders {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: #555;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 180px;
+    }
+    .slider-group input[type="range"] {
+      flex: 1;
+      accent-color: #f0a04b;
+    }
+    .canvas-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 260px;
+      max-height: 360px;
+      padding: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e0e0e0 25%, transparent 25%),
+        linear-gradient(-45deg, #e0e0e0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e0e0e0 75%),
+        linear-gradient(-45deg, transparent 75%, #e0e0e0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    #bgEditorCanvas {
+      max-width: 100%;
+      max-height: 336px;
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+    }
+    .bg-hint {
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+    }
+    .bg-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn-cancel {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 18px;
+      background: #e0e0e0;
+      color: #555;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-apply {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 20px;
+      background: #f0a04b;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(240, 160, 75, 0.3);
+    }
+
     @media (max-width: 640px) {
-      .panel { flex-direction: column; gap: 24px; padding: 24px 20px; }
-      .cat-emoji { font-size: 96px; }
+      .panel { flex-direction: column; gap: 24px; padding: 24px 20px; align-items: center; }
+      .cat-emoji { font-size: 96px; width: 104px; height: 104px; }
     }
   </style>
 </head>
@@ -321,10 +688,64 @@
   <div class="panel">
     <div class="left">
       <div class="cat-wrap" id="catWrap">
-        <div class="cat-emoji floating" id="catEmoji" onclick="shakeCat()">🐱</div>
+        <div class="cat-emoji floating" id="catEmoji" onclick="handleMainCatClick()">🐱</div>
       </div>
       <div class="speech" id="speech">今天有什麼任務還沒完成呀？</div>
       <div class="cat-selector" id="catSelector"></div>
+
+      <div class="cat-upload-area">
+        <label class="upload-btn" for="catImageInput">🖼️ 上傳圖片替換（支援去背）</label>
+        <input type="file" id="catImageInput" accept="image/*" style="display:none;">
+        <button class="reset-cat-btn" id="resetCatImgBtn" onclick="useDefaultEmojiCat()" style="display:none;">↩ 切換回預設小貓</button>
+
+        <!-- 上傳圖片專屬：最多兩個性格設定 -->
+        <div class="persona-box" id="personaBox">
+          <div class="persona-row">
+            <div class="persona-label">主要性格</div>
+            <select class="persona-select" id="personalitySelect1" onchange="updateActiveImagePersonalities()">
+              <option value="cheerful">開朗</option>
+              <option value="cold">冷漠</option>
+              <option value="shy">害羞</option>
+              <option value="timid">膽小</option>
+              <option value="sharp">毒舌</option>
+              <option value="silent">沉默</option>
+              <option value="innocent">單純</option>
+            </select>
+          </div>
+          <div class="persona-row">
+            <div class="persona-label">副性格（選填，可融合台詞）</div>
+            <select class="persona-select" id="personalitySelect2" onchange="updateActiveImagePersonalities()">
+              <option value="">無（單一性格）</option>
+              <option value="cheerful">開朗</option>
+              <option value="cold">冷漠</option>
+              <option value="shy">害羞</option>
+              <option value="timid">膽小</option>
+              <option value="sharp">毒舌</option>
+              <option value="silent">沉默</option>
+              <option value="innocent">單純</option>
+            </select>
+          </div>
+          <div class="mood-status">
+            <span>目前情緒</span>
+            <strong id="currentMoodLabel">開心</strong>
+          </div>
+          <div class="mood-rule-hint">
+            靠近圖片：隨機開心／害羞<br>
+            完成任務：誇獎<br>
+            30 分鐘沒靠近：悲傷<br>
+            連點超過 10 次：生氣
+          </div>
+        </div>
+
+        <!-- 已儲存的自訂圖片庫 -->
+        <div class="saved-gallery-box" id="savedGalleryBox">
+          <div class="saved-gallery-header">
+            <span id="savedGalleryTitle">已儲存圖片（0）</span>
+            <button class="clear-all-btn" onclick="clearAllSavedImages()">清空全部</button>
+          </div>
+          <div class="saved-gallery-grid" id="savedGalleryGrid"></div>
+        </div>
+      </div>
     </div>
 
     <div class="right">
@@ -357,14 +778,442 @@
       </div>
 
       <ul id="taskList"></ul>
-      <div class="footer">任務與小貓選擇都會自動儲存</div>
+      <div class="footer">任務、圖片與雙性格設定都會自動儲存</div>
+    </div>
+  </div>
+
+  <!-- 圖片去背編輯彈窗 -->
+  <div class="bg-modal" id="bgModal">
+    <div class="bg-modal-card">
+      <div class="bg-modal-header">
+        <h2>✂️ 圖片去背編輯（自動 / 手動）</h2>
+        <button class="bg-close-btn" onclick="closeBgModal()" aria-label="關閉">×</button>
+      </div>
+
+      <div class="bg-toolbar">
+        <button class="tool-btn auto-btn" onclick="runAutoRemoveBg()">✨ 自動去背</button>
+        <button class="tool-btn active" id="toolErase" onclick="setBgTool('erase')">🧹 手動橡皮擦</button>
+        <button class="tool-btn" id="toolWand" onclick="setBgTool('wand')">🪄 點選去背</button>
+        <button class="tool-btn" id="toolRestore" onclick="setBgTool('restore')">🖌 還原筆刷</button>
+        <button class="tool-btn" onclick="undoBgEdit()">↩ 復原</button>
+        <button class="tool-btn" onclick="resetBgEdit()">🔄 重置</button>
+      </div>
+
+      <div class="bg-sliders">
+        <div class="slider-group">
+          <span>筆刷大小</span>
+          <input type="range" id="brushSizeInput" min="6" max="80" value="28">
+          <span id="brushSizeLabel">28</span>
+        </div>
+        <div class="slider-group">
+          <span>顏色容許度</span>
+          <input type="range" id="toleranceInput" min="5" max="100" value="35">
+          <span id="toleranceLabel">35</span>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="bgEditorCanvas"></canvas>
+      </div>
+
+      <div class="bg-hint">提示：套用後可於左側為這張圖片設定最多兩個性格，融合後將產生全新台詞</div>
+
+      <div class="bg-modal-actions">
+        <button class="btn-cancel" onclick="closeBgModal()">取消</button>
+        <button class="btn-apply" onclick="applyBgEdit()">確認套用並儲存</button>
+      </div>
     </div>
   </div>
 
   <script>
     const catOptions = ['🐱', '😺', '😸', '😹', '😻', '😼', '😽', '🙀', '😿', '😾'];
 
-    // 每個表情對應的台詞：催促 / 緊張 / 誇獎 / 鼓勵 / 提早完成
+    // 7 種性格 × 5 種情緒（單一性格句庫，每組 5 句）
+    const personalityEmotionLines = {
+      cheerful: {
+        angry: [
+          '哼哼，我真的要生氣囉！別一直戳我啦！',
+          '再點下去，我就要鼓起臉頰不理你囉！',
+          '欸～不要一直按啦，我會頭暈嘟嘴喔！',
+          '生氣歸生氣，停手我就原諒你！',
+          '呼～深呼吸！再點我真的要敲桌子囉！'
+        ],
+        sad: [
+          '嗚…你已經好久沒靠近我了，我都跟著難過起來了。',
+          '怎麼辦，心情像下雨一樣灰灰的，陪我一下好嗎？',
+          '雖然我很愛笑，但等太久真的有點提不起勁呢…',
+          '抱抱我啦，快點來看看我好不好？',
+          '就算現在想哭哭，我還是會一直等著你回來喔。'
+        ],
+        happy: [
+          '哇～你來找我啦，感覺什麼事都能順利完成！',
+          '耶！看到你在這裡，我整個人都充滿元氣啦！',
+          '開心開心～要不要一起開心地把這件事搞定？',
+          '今天的陽光跟你的笑容一樣亮晶晶的喔！',
+          '心情好到想轉圈圈啦，我們一起加油吧！'
+        ],
+        shy: [
+          '欸、欸嘿…你突然靠這麼近，我會害羞啦！',
+          '幹嘛突然這麼溫柔啊，我的臉好像熱熱的…',
+          '哼哼，別一直盯著我看啦，再看我就要躲起來囉！',
+          '其實…有你陪著我，我心裡超級開心的說…',
+          '那個…能不能不要靠那麼近，我會不好意思嘛！'
+        ],
+        praise: [
+          '太厲害啦！！今天的你簡直閃閃發光！',
+          '哇哇，這麼快就完成了，必須給你一百個大拇指！',
+          '不愧是你！我就知道你一定能漂漂亮亮地做到！',
+          '超棒的！獎勵自己喝口喜歡的飲料吧～',
+          '大成功耶！跟你一起做事真的太開心啦！'
+        ]
+      },
+      cold: {
+        angry: [
+          '……你確定還要繼續一直點？',
+          '我的耐心有限，最好現在就停手。',
+          '別無聊了，我不喜歡被一直戳。',
+          '哼，再點下去就自己想辦法吧。',
+          '夠了，安靜把眼前的事處理完。'
+        ],
+        sad: [
+          '……終於想到我了？不用管我。',
+          '只是這裡安靜得有點讓人不習慣而已。',
+          '算了，等再久大概也沒什麼用。',
+          '……今天比平常更冷了呢。',
+          '別看著我，我只是自己待太久了。'
+        ],
+        happy: [
+          '……嗯，你來了，今天還算不錯。',
+          '難得看你狀態這麼好，挺順眼的。',
+          '沒有想像中那麼糟，算是值得高興的事。',
+          '……嘴角？那只是錯覺而已。',
+          '偶爾像這樣也不壞。'
+        ],
+        shy: [
+          '……別突然靠這麼近。',
+          '這種距離讓人有點困擾。',
+          '……只是稍微覺得有點熱而已，別誤會。',
+          '視線移開一點，我不習慣被人那樣看。',
+          '……隨便你吧，我只是不討厭而已。'
+        ],
+        praise: [
+          '……做得還不錯，算你及格了。',
+          '比我預期的快一點，值得肯定。',
+          '嗯，這件事你處理得很乾淨俐落。',
+          '看來你確實有兩把刷子。',
+          '……幹得好，別太得意就是了。'
+        ]
+      },
+      shy: {
+        angry: [
+          '那個…一直點我，我、我也是會生氣的喔…',
+          '嗚…你剛剛一直戳，讓我有一點點不開心…',
+          '哼…雖然我不敢大聲，但我真的在生氣了啦！',
+          '再一直點的話，我…我就把頭轉過去不看你囉！',
+          '不、不准再弄我了啦…我會生氣的…'
+        ],
+        sad: [
+          '嗚嗚…你都不來看我，好想哭喔…',
+          '對不起…我是不是沒辦法讓你注意到我…',
+          '等了好久好久，心裡悶悶的…',
+          '一個人待著有點難過呢…可以摸摸我嗎…',
+          '眼淚好像快掉下來了…別丟下我嘛…'
+        ],
+        happy: [
+          '欸嘿…你靠過來了，我真的好開心…',
+          '太好了…能待在你身邊好幸福呢！',
+          '只要你出現，我就覺得整天都亮起來了…',
+          '我、我其實偷偷期待你來看我很久了喔…',
+          '呼呼，心情變得暖暖的，像剛曬過太陽一樣。'
+        ],
+        shy: [
+          '呀…別靠這麼近盯著我看啦，臉都要燒起來了…',
+          '滑鼠突然靠近…我、我不知道該怎麼反應啦…',
+          '那個…心跳聲是不是太大聲了…好丟臉…',
+          '可以…再多待一會兒嗎？啊、當我沒說！',
+          '嗚…被你看得好緊張，可是又不想躲開…'
+        ],
+        praise: [
+          '你、你真的超厲害的…我好佩服你喔！',
+          '哇…居然這麼快就做好了，太優秀了…',
+          '能夠一直看著你努力，我覺得好榮幸喔…',
+          '真的非常棒呢！辛苦你了，要好好休息喔。',
+          '你做得那麼好…那個，可以給你一個小抱抱嗎…'
+        ]
+      },
+      timid: {
+        angry: [
+          '嗚哇！你、你再一直點，我真的要生氣了喔…',
+          '對不起我鼓起勇氣說一句…不要再戳我了啦！',
+          '雖然我有點怕…但還是要說，這樣我會不開心的！',
+          '哼…就算我膽子小，被一直按也是會生氣的…',
+          '求求你快停手吧，我真的頭好暈…'
+        ],
+        sad: [
+          '嗚…好久沒看到你，我以為你不要我了…',
+          '這裡好安靜喔，一個人待著有點害怕…',
+          '我好像又有點想哭了…還好沒有等太久…',
+          '等超過半小時了呢…可以陪我一下嗎…',
+          '嗚哇…好害怕被忘記，幸好你還在…'
+        ],
+        happy: [
+          '太、太好了！看到你靠近我就安心多了！',
+          '呼～鬆了一口氣，今天可以安心笑一下了！',
+          '有你在身邊真的太好了，謝謝你來看我！',
+          '看到你我感覺自己也勇敢了一點！',
+          '欸嘿，只要你在這裡我就什麼都不怕啦～'
+        ],
+        shy: [
+          '呀啊…突然靠這麼近，嚇、嚇我一跳啦…',
+          '你那麼溫柔地靠近我，我會以為是在作夢耶…',
+          '那個…我膽子這麼小，你真的不會覺得我很煩嗎…',
+          '臉、臉好燙喔…快點讓我躲到角落冷靜一下…',
+          '謝謝你沒有笑我…我好像有點…太喜歡這裡了。'
+        ],
+        praise: [
+          '天、天哪！你好勇敢喔，居然真的完成了！',
+          '好厲害…換成我的話一定會嚇到發抖的！',
+          '你真的太可靠了，有你在我就什麼都不怕了！',
+          '超強的！這件事能順利結束全都是你的功勞！',
+          '哇啊…你根本就是英雄吧，請受我一拜…'
+        ]
+      },
+      sharp: {
+        angry: [
+          '哈？你打算一直戳我戳到天荒地老嗎？',
+          '手很閒的話就去做事，別一直點我好嗎。',
+          '再點一次試試看，我可沒那麼好脾氣。',
+          '連點這麼多次，我都替你覺得幼稚了。',
+          '嘖，趕快把手拿開，少在那邊煩我了。'
+        ],
+        sad: [
+          '……晾我在這邊這麼久，你還挺會忘記人的嘛。',
+          '算了，反正我也沒期待你會多常來看我。',
+          '安靜太久了，連吐槽的力氣都快沒了。',
+          '……喂，偶爾也是會覺得有點孤單的好嗎。',
+          '別問我怎麼了，就只是等太久心情差而已。'
+        ],
+        happy: [
+          '算了，看在你終於肯過來的份上，陪你高興一下。',
+          '難得你還記得我，今天就先給你個好臉色吧。',
+          '哼哼，算你識相知道要來找我。',
+          '還不錯嘛，今天的氣氛勉強配得上我的品味。',
+          '別傻笑了，雖然我承認你來了確實滿好的。'
+        ],
+        shy: [
+          '吵、吵死了！誰准你突然靠那麼近的啊！',
+          '靠這麼近想幹嘛，是沒看過這麼完美的我嗎？',
+          '別、別誤會，我才不是因為你靠近才開心的！',
+          '哼，再盯下去我就真的不理你囉…聽見沒有！',
+          '……煩死了，幹嘛害我突然接不上話啦。'
+        ],
+        praise: [
+          '切，居然真的給你辦到了，算你有兩把刷子。',
+          '不錯嘛，終於表現得像個正常人了。',
+          '哼，這點程度本來就該做到，不過…做得挺漂亮的。',
+          '破天荒沒拖泥帶水，這次就破例誇你一句好了。',
+          '幹得挺好的，勉為其難給你一點掌聲吧。'
+        ]
+      },
+      silent: {
+        angry: [
+          '……（靜靜盯著你的滑鼠）',
+          '……（輕輕皺起眉頭）',
+          '……別點了。',
+          '……（默默往後退了一步）',
+          '……夠了。'
+        ],
+        sad: [
+          '……（安靜地低下頭）',
+          '……（等了很久）',
+          '……你來了。',
+          '……（只是靜靜待著）',
+          '……好安靜。'
+        ],
+        happy: [
+          '……（嘴角微微上揚）',
+          '……（輕輕點了點頭）',
+          '……嗯，很好。',
+          '……（安靜地陪著你）',
+          '……（眼神變得柔和）'
+        ],
+        shy: [
+          '……（默默移開視線）',
+          '……（耳根微微發紅）',
+          '……別靠那麼近。',
+          '……（低頭小聲應了一句）',
+          '……嗯。'
+        ],
+        praise: [
+          '……（輕輕拍了兩下手）',
+          '……做得好。',
+          '……（豎起大拇指）',
+          '……辛苦了。',
+          '……（安心地點頭）'
+        ]
+      },
+      innocent: {
+        angry: [
+          '唔！不行喔，不可以一直戳人家啦！',
+          '你這樣一直點，我就要氣鼓鼓地坐在這裡囉！',
+          '欸～為什麼一直按我呀？我要生氣氣了喔！',
+          '要溫柔一點才乖呀，不准再連點了！',
+          '哼！再不聽話我就要把耳朵摀起來囉！'
+        ],
+        sad: [
+          '嗚哇…你超過三十分鐘沒來找我了，好難過喔…',
+          '一個人等得好久喔，好像吃了好多檸檬一樣酸酸的…',
+          '你是不是忘記我了呀…好想要糖果跟抱抱…',
+          '終於回來啦，下次不可以讓我等那麼久喔！',
+          '嗚…我也好希望可以一直跟你一起玩喔…'
+        ],
+        happy: [
+          '耶！你來找我玩了，像在開派對一樣開心耶！',
+          '哇～好開心喔！我們一起來玩破關遊戲吧！',
+          '看到你的滑鼠靠過來就像撿到一顆星星一樣棒！',
+          '只要你在這裡，我就覺得什麼都很新鮮有趣！',
+          '嘻嘻，今天一定會是非常非常美好的一天！'
+        ],
+        shy: [
+          '欸嘿嘿～靠這麼近幹嘛呀？我臉上有沾到東西嗎？',
+          '哇，你一直看著我，我的臉好像變成紅蘋果了耶！',
+          '原來這就是害羞的感覺喔，心裡癢癢的耶～',
+          '雖然有點不好意思，但是你來找我好開心喔！',
+          '唔…我要先把眼睛遮起來一下下啦，嘻嘻！'
+        ],
+        praise: [
+          '哇啊啊！！你好厲害喔，簡直像魔法一樣！',
+          '好棒好棒！你是最最最厲害的大天才！',
+          '耶～過關囉！我們是不是可以去吃點心了呀？',
+          '你做得又快又漂亮，我要把你當成我的偶像！',
+          '太神了吧！快跟我擊掌慶祝一下！'
+        ]
+      }
+    };
+
+    // 雙性格融合用：前綴語氣（主性格）+ 情緒尾巴（副性格）
+    const fusionLead = {
+      cheerful: {
+        angry: ['嘿嘿、但這次真的有點生氣喔，', '元氣歸元氣，但你一直戳的話，'],
+        sad: ['嗚…雖然平常都笑笑的，但', '今天有點提不起勁呢，'],
+        happy: ['耶！看到你過來就超開心，', '哇～心情亮晶晶的，'],
+        shy: ['欸嘿…突然靠這麼近，', '哇、你這樣看我，'],
+        praise: ['太厲害啦！！', '大成功耶！！']
+      },
+      cold: {
+        angry: ['……我不想說第二遍，', '……我的耐心快沒了，'],
+        sad: ['……沒事，只是', '……算了，雖然不想承認，但'],
+        happy: ['……嗯，難得', '……嘴角？沒有那回事，只是'],
+        shy: ['……別靠這麼近，', '……視線移開一點，'],
+        praise: ['……做得還不錯，', '……比預期的快一點，']
+      },
+      shy: {
+        angry: ['那個…雖然我不太敢兇人，但', '嗚…一直戳的話，'],
+        sad: ['嗚嗚…等了好久，', '對不起…我只是有點難過，'],
+        happy: ['欸嘿…你終於來了，', '呼呼，能待在你身邊，'],
+        shy: ['呀…臉都要燒起來了，', '那個…心跳好快，'],
+        praise: ['你、你真的超厲害的…', '哇…居然這麼快就做好了，']
+      },
+      timid: {
+        angry: ['嗚哇！我鼓起勇氣說一句，', '雖然我有點怕，但'],
+        sad: ['嗚…一個人待著好可怕，', '還以為你忘記我了，'],
+        happy: ['太、太好了！你來了，', '呼～鬆了一口氣，'],
+        shy: ['呀啊…嚇我一跳啦，', '那個…你這麼溫柔，'],
+        praise: ['天、天哪！你好勇敢喔，', '好厲害…換成我一定會發抖的，']
+      },
+      sharp: {
+        angry: ['哈？你很閒嗎，', '嘖，別以為我不會發火，'],
+        sad: ['……晾我這麼久，', '算了，別誤會我只是'],
+        happy: ['算了，看在你出現的份上，', '難得你沒讓我白等，'],
+        shy: ['吵、吵死了！', '別、別誤會，我才不是'],
+        praise: ['切，居然真的辦到了，', '不錯嘛，破天荒沒拖泥帶水，']
+      },
+      silent: {
+        angry: ['……（輕輕皺眉）', '……（靜靜盯著你）'],
+        sad: ['……（安靜地低下頭）', '……（等了很久）'],
+        happy: ['……（嘴角微微上揚）', '……（輕輕點頭）'],
+        shy: ['……（默默移開視線）', '……（耳根微微發紅）'],
+        praise: ['……（輕輕拍了兩下手）', '……（豎起大拇指）']
+      },
+      innocent: {
+        angry: ['唔！氣鼓鼓的喔，', '欸～不可以這樣啦，'],
+        sad: ['嗚哇…好像吃了好多檸檬一樣酸酸的，', '好想吃糖果跟抱抱，'],
+        happy: ['嘻嘻，像在開派對一樣，', '哇～撿到星星一樣開心，'],
+        shy: ['欸嘿嘿，臉好像變成紅蘋果了，', '心裡癢癢的耶，'],
+        praise: ['哇啊啊！簡直像魔法一樣，', '好棒好棒！']
+      }
+    };
+
+    const fusionTail = {
+      cheerful: {
+        angry: ['停手我就馬上笑給你看！', '快點陪我玩我就不氣囉！'],
+        sad: ['快給我一個元氣抱抱好不好？', '下次別讓我等那麼久嘛！'],
+        happy: ['我們一起把今天變得超棒吧！', '開心到想轉圈圈啦～'],
+        shy: ['但其實我超級開心的喔！', '再多待一會兒好不好嘛～'],
+        praise: ['必須給你一百個大拇指！', '獎勵自己喝杯喜歡的飲料吧！']
+      },
+      cold: {
+        angry: ['最好現在就停手。', '別再浪費時間了。'],
+        sad: ['……不用管我。', '只是有點安靜而已。'],
+        happy: ['偶爾像這樣也不壞。', '……算你挺順眼的。'],
+        shy: ['我只是不討厭而已。', '……隨便你吧。'],
+        praise: ['別太得意就是了。', '算你及格了。']
+      },
+      shy: {
+        angry: ['再戳我就要躲起來囉…', '我真的會嘟嘴的…'],
+        sad: ['可以稍微摸摸我嗎…', '別丟下我嘛…'],
+        happy: ['覺得整個人暖暖的…', '其實偷偷期待你很久了…'],
+        shy: ['可是又不想躲開…', '真的好丟臉喔…'],
+        praise: ['我真的好佩服你喔…', '可以給你一個小抱抱嗎…']
+      },
+      timid: {
+        angry: ['拜託不要再嚇我了啦…', '我真的頭好暈喔…'],
+        sad: ['幸好你最後還是回來了…', '可以陪我一下下嗎…'],
+        happy: ['有你在就什麼都不怕了！', '今天安心多了～'],
+        shy: ['感覺像在作夢一樣…', '謝謝你沒有笑我…'],
+        praise: ['你根本就是英雄吧！', '有你在我就安心了！']
+      },
+      sharp: {
+        angry: ['手癢就去做事好嗎。', '再點我就真的不客氣了。'],
+        sad: ['反正也沒指望你多常來。', '偶爾也是會覺得孤單的好嗎。'],
+        happy: ['今天就勉強給你個好臉色吧。', '還算配得上我的品味。'],
+        shy: ['幹嘛害我突然接不上話啦！', '才不是因為你才臉紅的！'],
+        praise: ['這次就破例誇你一句好了。', '勉為其難給你一點掌聲吧。']
+      },
+      silent: {
+        angry: ['……別點了。', '……夠了。'],
+        sad: ['……好安靜。', '……沒關係。'],
+        happy: ['……嗯，很好。', '……（安靜地陪著你）'],
+        shy: ['……別靠那麼近。', '……嗯。'],
+        praise: ['……做得好。', '……辛苦了。']
+      },
+      innocent: {
+        angry: ['要溫柔一點才乖呀！', '我要把耳朵摀起來囉！'],
+        sad: ['下次不可以忘記我喔！', '快點來陪我玩嘛～'],
+        happy: ['今天一定是超美好的一天！', '跟你一起最好玩了！'],
+        shy: ['我要把眼睛遮起來一下下啦！', '嘻嘻，有點不好意思耶～'],
+        praise: ['快跟我擊掌慶祝一下！', '我要把你當成我的偶像！']
+      }
+    };
+
+    const emotionLabels = {
+      angry: '生氣',
+      sad: '悲傷',
+      happy: '開心',
+      shy: '害羞',
+      praise: '誇獎'
+    };
+
+    const personalityLabels = {
+      cheerful: '開朗',
+      cold: '冷漠',
+      shy: '害羞',
+      timid: '膽小',
+      sharp: '毒舌',
+      silent: '沉默',
+      innocent: '單純'
+    };
+
     const catMoodMessages = {
       '🐱': {
         urge: '喵，差不多該開始處理下一件事囉。',
@@ -440,9 +1289,30 @@
 
     const moodKeys = ['urge', 'nervous', 'praise', 'encourage'];
     const catMoodIndex = {};
+    const customLineIndex = {};
+
+    // 自動情緒觸發參數
+    const IDLE_SAD_MS = 30 * 60 * 1000;
+    const RAPID_CLICK_RESET_MS = 2500;
+    const HOVER_COOLDOWN_MS = 3500;
+    let currentCustomEmotion = 'happy';
+    let lastHoverTime = Date.now();
+    let lastHoverTriggerAt = 0;
+    let sadTriggeredForCurrentIdle = false;
+    let consecutiveClicks = 0;
+    let lastClickAt = 0;
 
     const catWrapEl = document.getElementById('catWrap');
     const catEmojiEl = document.getElementById('catEmoji');
+    const catImageInput = document.getElementById('catImageInput');
+    const resetCatImgBtn = document.getElementById('resetCatImgBtn');
+    const personaBox = document.getElementById('personaBox');
+    const personalitySelect1 = document.getElementById('personalitySelect1');
+    const personalitySelect2 = document.getElementById('personalitySelect2');
+    const currentMoodLabel = document.getElementById('currentMoodLabel');
+    const savedGalleryBox = document.getElementById('savedGalleryBox');
+    const savedGalleryTitle = document.getElementById('savedGalleryTitle');
+    const savedGalleryGrid = document.getElementById('savedGalleryGrid');
     const speech = document.getElementById('speech');
     const taskList = document.getElementById('taskList');
     const taskInput = document.getElementById('taskInput');
@@ -453,10 +1323,195 @@
     const timerHoursInput = document.getElementById('timerHours');
     const timerMinutesInput = document.getElementById('timerMinutes');
 
+    // 去背編輯器元素
+    const bgModal = document.getElementById('bgModal');
+    const bgCanvas = document.getElementById('bgEditorCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const brushSizeInput = document.getElementById('brushSizeInput');
+    const brushSizeLabel = document.getElementById('brushSizeLabel');
+    const toleranceInput = document.getElementById('toleranceInput');
+    const toleranceLabel = document.getElementById('toleranceLabel');
+
+    let bgTool = 'erase';
+    let bgOriginalImageData = null;
+    let bgHistory = [];
+    let isBgDrawing = false;
+    let lastDrawPoint = null;
+
     let tasks = JSON.parse(localStorage.getItem('catTasks') || '[]');
     let selectedCat = localStorage.getItem('selectedCat') || '🐱';
 
-    // 倒數計時初始時間為 00:00:00
+    // 載入已儲存的自訂圖片庫（支援最多兩個性格）
+    let savedCatImages = [];
+    try {
+      savedCatImages = JSON.parse(localStorage.getItem('savedCatImages') || '[]');
+    } catch {
+      savedCatImages = [];
+    }
+    let activeImageId = localStorage.getItem('activeCatImageId') || null;
+    const legacyCustomImage = localStorage.getItem('customCatImage');
+    if (legacyCustomImage && savedCatImages.length === 0) {
+      const migratedId = 'img_' + Date.now();
+      savedCatImages.push({
+        id: migratedId,
+        dataUrl: legacyCustomImage,
+        personalities: ['cheerful']
+      });
+      activeImageId = migratedId;
+      localStorage.setItem('savedCatImages', JSON.stringify(savedCatImages));
+      localStorage.setItem('activeCatImageId', migratedId);
+      localStorage.removeItem('customCatImage');
+    }
+
+    // 舊格式相容：轉換為 personalities 陣列（最多 2 個）
+    savedCatImages = savedCatImages.map(item => {
+      let list = [];
+      if (Array.isArray(item.personalities)) {
+        list = item.personalities.filter(p => personalityEmotionLines[p]).slice(0, 2);
+      } else if (item.personality && personalityEmotionLines[item.personality]) {
+        list = [item.personality];
+      }
+      if (list.length === 0) list = ['cheerful'];
+      return { id: item.id, dataUrl: item.dataUrl, personalities: list };
+    });
+
+    function getActiveImageObj() {
+      if (!activeImageId) return null;
+      return savedCatImages.find(item => item.id === activeImageId) || null;
+    }
+
+    function getActiveCustomImage() {
+      const obj = getActiveImageObj();
+      return obj ? obj.dataUrl : null;
+    }
+
+    // 根據 1 或 2 個性格與情緒產生台詞
+    function getNextPersonaLine(personalities, emotion) {
+      const list = (Array.isArray(personalities) && personalities.length > 0)
+        ? personalities.slice(0, 2)
+        : ['cheerful'];
+      const p1 = list[0];
+      const p2 = list[1] && list[1] !== p1 ? list[1] : null;
+
+      if (!p2) {
+        const group = personalityEmotionLines[p1] || personalityEmotionLines.cheerful;
+        const lines = group[emotion] || group.happy;
+        const key = `${p1}_${emotion}`;
+        const idx = customLineIndex[key] || 0;
+        customLineIndex[key] = (idx + 1) % lines.length;
+        return lines[idx % lines.length];
+      }
+
+      // 雙性格融合句庫
+      const leads = (fusionLead[p1] && fusionLead[p1][emotion]) || fusionLead.cheerful.happy;
+      const tails = (fusionTail[p2] && fusionTail[p2][emotion]) || fusionTail.cheerful.happy;
+      const key = `${p1}+${p2}_${emotion}`;
+      const idx = customLineIndex[key] || 0;
+      const combos = [];
+      for (const l of leads) {
+        for (const t of tails) {
+          combos.push(`${l}${t}`);
+        }
+      }
+      const revLead = (fusionLead[p2] && fusionLead[p2][emotion]) || [];
+      const revTail = (fusionTail[p1] && fusionTail[p1][emotion]) || [];
+      if (revLead[0] && revTail[0]) {
+        combos.push(`${revLead[0]}${revTail[0]}`);
+      }
+      customLineIndex[key] = (idx + 1) % combos.length;
+      return combos[idx % combos.length];
+    }
+
+    function triggerCustomEmotion(emotion, duration = 4500) {
+      const obj = getActiveImageObj();
+      if (!obj) return;
+      currentCustomEmotion = emotion;
+      if (currentMoodLabel) {
+        currentMoodLabel.textContent = emotionLabels[emotion] || '開心';
+      }
+      const line = getNextPersonaLine(obj.personalities, emotion);
+      showTempSpeech(line, duration);
+    }
+
+    function onCustomImageHoverEnter() {
+      const now = Date.now();
+      lastHoverTime = now;
+      sadTriggeredForCurrentIdle = false;
+      if (!getActiveImageObj()) return;
+      if (now - lastHoverTriggerAt < HOVER_COOLDOWN_MS) return;
+      lastHoverTriggerAt = now;
+      const randomMood = Math.random() < 0.5 ? 'happy' : 'shy';
+      triggerCustomEmotion(randomMood, 4200);
+    }
+
+    function registerCustomImageClick(bounceCallback) {
+      const now = Date.now();
+      lastHoverTime = now;
+      sadTriggeredForCurrentIdle = false;
+      if (now - lastClickAt > RAPID_CLICK_RESET_MS) {
+        consecutiveClicks = 0;
+      }
+      lastClickAt = now;
+      consecutiveClicks++;
+      if (bounceCallback) bounceCallback();
+
+      if (consecutiveClicks > 10) {
+        triggerCustomEmotion('angry', 4800);
+      } else {
+        const randomMood = Math.random() < 0.5 ? 'happy' : 'shy';
+        triggerCustomEmotion(randomMood, 3600);
+      }
+    }
+
+    setInterval(() => {
+      if (!getActiveImageObj()) return;
+      if (!sadTriggeredForCurrentIdle && Date.now() - lastHoverTime >= IDLE_SAD_MS) {
+        sadTriggeredForCurrentIdle = true;
+        triggerCustomEmotion('sad', 8000);
+      }
+    }, 15000);
+
+    function updatePersonaControls() {
+      const obj = getActiveImageObj();
+      personaBox.classList.toggle('visible', Boolean(obj));
+      if (!obj) return;
+      const p1 = obj.personalities[0] || 'cheerful';
+      const p2 = obj.personalities[1] || '';
+      personalitySelect1.value = p1;
+      personalitySelect2.value = p2 === p1 ? '' : p2;
+      if (currentMoodLabel) {
+        currentMoodLabel.textContent = emotionLabels[currentCustomEmotion] || '開心';
+      }
+    }
+
+    function updateActiveImagePersonalities() {
+      const obj = getActiveImageObj();
+      if (!obj) return;
+      const p1 = personalitySelect1.value || 'cheerful';
+      const p2 = personalitySelect2.value || '';
+      obj.personalities = (p2 && p2 !== p1) ? [p1, p2] : [p1];
+      persistGallery();
+      updatePersonaControls();
+      renderSavedGallery();
+      triggerCustomEmotion(currentCustomEmotion, 4200);
+    }
+
+    function persistGallery() {
+      try {
+        localStorage.setItem('savedCatImages', JSON.stringify(savedCatImages));
+        if (activeImageId) {
+          localStorage.setItem('activeCatImageId', activeImageId);
+        } else {
+          localStorage.removeItem('activeCatImageId');
+        }
+        return true;
+      } catch (err) {
+        console.warn('localStorage 容量已滿', err);
+        showTempSpeech('儲存空間不足，請先刪除部分舊圖片喔～', 4000);
+        return false;
+      }
+    }
+
     let totalSeconds = 0;
     let remainingSeconds = 0;
     let timerInterval = null;
@@ -476,7 +1531,361 @@
       pipTip.textContent = '請使用桌面版 Chrome 或 Edge 開啟此功能';
     }
 
-    // 固定顯示 HH:MM:SS 格式（例如 00:00:00）
+    // ---- 圖片去背編輯器邏輯 ----
+    brushSizeInput.addEventListener('input', () => {
+      brushSizeLabel.textContent = brushSizeInput.value;
+    });
+    toleranceInput.addEventListener('input', () => {
+      toleranceLabel.textContent = toleranceInput.value;
+    });
+
+    function setBgTool(tool) {
+      bgTool = tool;
+      document.getElementById('toolErase').classList.toggle('active', tool === 'erase');
+      document.getElementById('toolWand').classList.toggle('active', tool === 'wand');
+      document.getElementById('toolRestore').classList.toggle('active', tool === 'restore');
+      bgCanvas.style.cursor = tool === 'wand' ? 'pointer' : 'crosshair';
+    }
+
+    function openBgModal(img) {
+      const maxDim = 420;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (w > maxDim || h > maxDim) {
+        const ratio = Math.min(maxDim / w, maxDim / h);
+        w = Math.max(1, Math.round(w * ratio));
+        h = Math.max(1, Math.round(h * ratio));
+      }
+      bgCanvas.width = w;
+      bgCanvas.height = h;
+      bgCtx.clearRect(0, 0, w, h);
+      bgCtx.drawImage(img, 0, 0, w, h);
+      bgOriginalImageData = bgCtx.getImageData(0, 0, w, h);
+      bgHistory = [];
+      setBgTool('erase');
+      bgModal.classList.add('open');
+    }
+
+    function closeBgModal() {
+      bgModal.classList.remove('open');
+      catImageInput.value = '';
+    }
+
+    function pushBgHistory() {
+      if (bgHistory.length >= 12) bgHistory.shift();
+      bgHistory.push(bgCtx.getImageData(0, 0, bgCanvas.width, bgCanvas.height));
+    }
+
+    function undoBgEdit() {
+      if (bgHistory.length === 0) return;
+      const prev = bgHistory.pop();
+      bgCtx.putImageData(prev, 0, 0);
+    }
+
+    function resetBgEdit() {
+      if (!bgOriginalImageData) return;
+      pushBgHistory();
+      bgCtx.putImageData(bgOriginalImageData, 0, 0);
+    }
+
+    function floodFillErase(imgData, seeds, tolerance) {
+      const w = imgData.width;
+      const h = imgData.height;
+      const data = imgData.data;
+      const visited = new Uint8Array(w * h);
+      const tolSq = (tolerance * 2.55) ** 2 * 3;
+      const stack = [];
+
+      for (const [sx, sy] of seeds) {
+        if (sx < 0 || sx >= w || sy < 0 || sy >= h) continue;
+        const idx = (sy * w + sx) * 4;
+        if (data[idx + 3] === 0) continue;
+        stack.push([sx, sy, data[idx], data[idx + 1], data[idx + 2]]);
+        visited[sy * w + sx] = 1;
+      }
+
+      while (stack.length > 0) {
+        const [x, y, sr, sg, sb] = stack.pop();
+        const pIdx = y * w + x;
+        const i = pIdx * 4;
+        data[i + 3] = 0;
+
+        const neighbors = [
+          [x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]
+        ];
+        for (const [nx, ny] of neighbors) {
+          if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+          const nIdx = ny * w + nx;
+          if (visited[nIdx]) continue;
+          const ni = nIdx * 4;
+          if (data[ni + 3] === 0) {
+            visited[nIdx] = 1;
+            continue;
+          }
+          const dr = data[ni] - sr;
+          const dg = data[ni + 1] - sg;
+          const db = data[ni + 2] - sb;
+          if (dr * dr + dg * dg + db * db <= tolSq) {
+            visited[nIdx] = 1;
+            stack.push([nx, ny, sr, sg, sb]);
+          }
+        }
+      }
+    }
+
+    function runAutoRemoveBg() {
+      if (!bgOriginalImageData) return;
+      pushBgHistory();
+      const w = bgCanvas.width;
+      const h = bgCanvas.height;
+      const tol = parseInt(toleranceInput.value, 10) || 35;
+      const imgData = bgCtx.getImageData(0, 0, w, h);
+      const seeds = [
+        [0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1],
+        [Math.floor(w / 2), 0], [Math.floor(w / 2), h - 1],
+        [0, Math.floor(h / 2)], [w - 1, Math.floor(h / 2)]
+      ];
+      floodFillErase(imgData, seeds, tol);
+      bgCtx.putImageData(imgData, 0, 0);
+    }
+
+    function getCanvasPoint(e) {
+      const rect = bgCanvas.getBoundingClientRect();
+      const scaleX = bgCanvas.width / rect.width;
+      const scaleY = bgCanvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function applyBrushStroke(from, to) {
+      const r = (parseInt(brushSizeInput.value, 10) || 28) / 2;
+      const dist = Math.hypot(to.x - from.x, to.y - from.y);
+      const steps = Math.max(1, Math.ceil(dist / Math.max(1, r * 0.35)));
+
+      if (bgTool === 'erase') {
+        bgCtx.save();
+        bgCtx.globalCompositeOperation = 'destination-out';
+        bgCtx.lineWidth = r * 2;
+        bgCtx.lineCap = 'round';
+        bgCtx.lineJoin = 'round';
+        bgCtx.beginPath();
+        bgCtx.moveTo(from.x, from.y);
+        bgCtx.lineTo(to.x, to.y);
+        bgCtx.stroke();
+        bgCtx.restore();
+      } else if (bgTool === 'restore' && bgOriginalImageData) {
+        const w = bgCanvas.width;
+        const h = bgCanvas.height;
+        const current = bgCtx.getImageData(0, 0, w, h);
+        const curData = current.data;
+        const origData = bgOriginalImageData.data;
+        const rSq = r * r;
+
+        for (let s = 0; s <= steps; s++) {
+          const t = steps === 0 ? 0 : s / steps;
+          const cx = from.x + (to.x - from.x) * t;
+          const cy = from.y + (to.y - from.y) * t;
+          const minX = Math.max(0, Math.floor(cx - r));
+          const maxX = Math.min(w - 1, Math.ceil(cx + r));
+          const minY = Math.max(0, Math.floor(cy - r));
+          const maxY = Math.min(h - 1, Math.ceil(cy + r));
+
+          for (let y = minY; y <= maxY; y++) {
+            for (let x = minX; x <= maxX; x++) {
+              const dx = x - cx;
+              const dy = y - cy;
+              if (dx * dx + dy * dy <= rSq) {
+                const idx = (y * w + x) * 4;
+                curData[idx] = origData[idx];
+                curData[idx + 1] = origData[idx + 1];
+                curData[idx + 2] = origData[idx + 2];
+                curData[idx + 3] = origData[idx + 3];
+              }
+            }
+          }
+        }
+        bgCtx.putImageData(current, 0, 0);
+      }
+    }
+
+    bgCanvas.addEventListener('pointerdown', (e) => {
+      const pt = getCanvasPoint(e);
+      if (bgTool === 'wand') {
+        pushBgHistory();
+        const imgData = bgCtx.getImageData(0, 0, bgCanvas.width, bgCanvas.height);
+        const tol = parseInt(toleranceInput.value, 10) || 35;
+        floodFillErase(imgData, [[Math.floor(pt.x), Math.floor(pt.y)]], tol);
+        bgCtx.putImageData(imgData, 0, 0);
+        return;
+      }
+      isBgDrawing = true;
+      lastDrawPoint = pt;
+      pushBgHistory();
+      applyBrushStroke(pt, pt);
+      bgCanvas.setPointerCapture(e.pointerId);
+    });
+
+    bgCanvas.addEventListener('pointermove', (e) => {
+      if (!isBgDrawing) return;
+      const pt = getCanvasPoint(e);
+      applyBrushStroke(lastDrawPoint, pt);
+      lastDrawPoint = pt;
+    });
+
+    const stopBgDrawing = () => {
+      isBgDrawing = false;
+      lastDrawPoint = null;
+    };
+    bgCanvas.addEventListener('pointerup', stopBgDrawing);
+    bgCanvas.addEventListener('pointercancel', stopBgDrawing);
+
+    function applyBgEdit() {
+      const dataUrl = bgCanvas.toDataURL('image/png');
+      const newId = 'img_' + Date.now();
+      savedCatImages.unshift({
+        id: newId,
+        dataUrl,
+        personalities: ['cheerful']
+      });
+      activeImageId = newId;
+      lastHoverTime = Date.now();
+      sadTriggeredForCurrentIdle = false;
+      consecutiveClicks = 0;
+
+      const savedOk = persistGallery();
+      updateCatDisplay();
+      initCatSelector();
+      renderSavedGallery();
+      closeBgModal();
+
+      if (mainCatController) mainCatController.triggerBounce();
+      if (savedOk) {
+        triggerCustomEmotion('happy', 4500);
+      }
+    }
+
+    // ---- 圖片庫儲存、切換與刪除 ----
+    function renderSavedGallery() {
+      savedGalleryGrid.innerHTML = '';
+      savedGalleryTitle.textContent = `已儲存圖片（${savedCatImages.length}）`;
+      savedGalleryBox.classList.toggle('has-items', savedCatImages.length > 0);
+
+      savedCatImages.forEach((item) => {
+        const thumb = document.createElement('div');
+        thumb.className = 'saved-thumb' + (item.id === activeImageId ? ' active' : '');
+        const names = item.personalities.map(p => personalityLabels[p] || '開朗').join('＋');
+        thumb.title = `性格：${names}（點擊切換）`;
+        thumb.onclick = () => selectSavedImage(item.id);
+
+        const img = document.createElement('img');
+        img.src = item.dataUrl;
+        img.alt = '已儲存圖片';
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'thumb-del-btn';
+        delBtn.textContent = '×';
+        delBtn.title = '刪除此圖片';
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteSavedImage(item.id);
+        };
+
+        thumb.appendChild(img);
+        thumb.appendChild(delBtn);
+        savedGalleryGrid.appendChild(thumb);
+      });
+    }
+
+    function selectSavedImage(id) {
+      activeImageId = id;
+      lastHoverTime = Date.now();
+      sadTriggeredForCurrentIdle = false;
+      consecutiveClicks = 0;
+      persistGallery();
+      updateCatDisplay();
+      initCatSelector();
+      renderSavedGallery();
+      if (mainCatController) mainCatController.triggerBounce();
+      triggerCustomEmotion(Math.random() < 0.5 ? 'happy' : 'shy', 4200);
+    }
+
+    function deleteSavedImage(id) {
+      savedCatImages = savedCatImages.filter(item => item.id !== id);
+      if (activeImageId === id) {
+        activeImageId = null;
+      }
+      persistGallery();
+      updateCatDisplay();
+      initCatSelector();
+      renderSavedGallery();
+      showTempSpeech('已刪除該張圖片囉。', 2500);
+    }
+
+    function clearAllSavedImages() {
+      if (savedCatImages.length === 0) return;
+      if (!confirm('確定要刪除所有已儲存的圖片嗎？')) return;
+      savedCatImages = [];
+      activeImageId = null;
+      persistGallery();
+      updateCatDisplay();
+      initCatSelector();
+      renderSavedGallery();
+      showTempSpeech('已清空圖片庫，恢復預設小貓囉～', 2800);
+    }
+
+    function useDefaultEmojiCat() {
+      activeImageId = null;
+      persistGallery();
+      updateCatDisplay();
+      initCatSelector();
+      renderSavedGallery();
+      showTempSpeech('已切換回預設小貓囉～', 2500);
+    }
+
+    // ---- 顯示自訂圖片 / Emoji ----
+    function renderCatVisual(containerEl) {
+      const activeSrc = getActiveCustomImage();
+      if (activeSrc) {
+        const existingImg = containerEl.querySelector('img');
+        if (!existingImg || existingImg.getAttribute('src') !== activeSrc) {
+          containerEl.innerHTML = '';
+          const img = containerEl.ownerDocument.createElement('img');
+          img.src = activeSrc;
+          img.alt = '自訂小貓圖片';
+          containerEl.appendChild(img);
+        }
+      } else {
+        if (containerEl.querySelector('img') || containerEl.textContent !== selectedCat) {
+          containerEl.textContent = selectedCat;
+        }
+      }
+    }
+
+    function updateCatDisplay() {
+      renderCatVisual(catEmojiEl);
+      resetCatImgBtn.style.display = getActiveCustomImage() ? 'block' : 'none';
+      updatePersonaControls();
+    }
+
+    catImageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        alert('請選擇圖片檔案');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => openBgModal(img);
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
     function formatTimer(seconds) {
       const hrs = Math.floor(seconds / 3600);
       const mins = Math.floor((seconds % 3600) / 60);
@@ -504,6 +1913,16 @@
     }
 
     function showCatMoodMessage(cat, type = null) {
+      if (getActiveImageObj()) {
+        if (type === 'praise') {
+          triggerCustomEmotion('praise', 4500);
+        } else if (type === 'nervous') {
+          triggerCustomEmotion('angry', 4200);
+        } else {
+          triggerCustomEmotion(Math.random() < 0.5 ? 'happy' : 'shy', 4000);
+        }
+        return;
+      }
       const moods = catMoodMessages[cat] || catMoodMessages['🐱'];
       if (type && moods[type]) {
         showTempSpeech(moods[type], 3500);
@@ -516,6 +1935,10 @@
     }
 
     function showEarlyPraise(savedSeconds) {
+      if (getActiveImageObj()) {
+        triggerCustomEmotion('praise', 5000);
+        return;
+      }
       const moods = catMoodMessages[selectedCat] || catMoodMessages['🐱'];
       const timeLabel = formatRemainingLabel(savedSeconds);
       const msg = typeof moods.early === 'function'
@@ -525,36 +1948,34 @@
     }
 
     function initCatSelector() {
+      const hasActiveImg = Boolean(getActiveCustomImage());
       catSelector.innerHTML = '';
       catOptions.forEach(cat => {
         const btn = document.createElement('div');
-        btn.className = 'cat-option' + (cat === selectedCat ? ' active' : '');
+        btn.className = 'cat-option' + (!hasActiveImg && cat === selectedCat ? ' active' : '');
         btn.textContent = cat;
         btn.onclick = () => selectCat(cat);
         catSelector.appendChild(btn);
       });
-      if (catEmojiEl.textContent !== selectedCat) {
-        catEmojiEl.textContent = selectedCat;
-      }
+      updateCatDisplay();
     }
 
     function selectCat(cat) {
+      activeImageId = null;
+      persistGallery();
       selectedCat = cat;
       localStorage.setItem('selectedCat', cat);
-      if (catEmojiEl.textContent !== cat) {
-        catEmojiEl.textContent = cat;
-      }
+      updateCatDisplay();
       initCatSelector();
+      renderSavedGallery();
       showCatMoodMessage(cat);
     }
 
-    function nextCatExpression() {
-      const currentIndex = catOptions.indexOf(selectedCat);
-      const nextIndex = (currentIndex + 1) % catOptions.length;
-      selectCat(catOptions[nextIndex]);
-    }
-
     function showPraise() {
+      if (getActiveImageObj()) {
+        triggerCustomEmotion('praise', 4800);
+        return;
+      }
       showCatMoodMessage(selectedCat, 'praise');
     }
 
@@ -566,6 +1987,16 @@
     function updateMood() {
       if (tempSpeechText) {
         speech.textContent = tempSpeechText;
+        return;
+      }
+
+      const activeImg = getActiveImageObj();
+      if (activeImg) {
+        if (isRunning) {
+          speech.textContent = `倒數中…還有 ${formatRemainingLabel(remainingSeconds)}`;
+          return;
+        }
+        speech.textContent = getNextPersonaLine(activeImg.personalities, currentCustomEmotion);
         return;
       }
 
@@ -665,7 +2096,6 @@
       updateMood();
     }
 
-    // 重置後歸零為 00:00:00
     function resetTimer() {
       clearInterval(timerInterval);
       isRunning = false;
@@ -732,7 +2162,13 @@
       }
     }
 
-    function shakeCat() {
+    function handleMainCatClick() {
+      if (getActiveImageObj()) {
+        registerCustomImageClick(() => {
+          if (mainCatController) mainCatController.triggerBounce();
+        });
+        return;
+      }
       if (mainCatController) mainCatController.triggerBounce();
       showCatMoodMessage(selectedCat);
     }
@@ -807,6 +2243,7 @@
           if (!isTracking) {
             isTracking = true;
             if (onStateChange) onStateChange(true);
+            onCustomImageHoverEnter();
           }
           const strength = (maxDistance - distance) / maxDistance;
           targetX = (dx / distance) * maxOffset * strength;
@@ -896,6 +2333,18 @@
             user-select: none;
             will-change: transform;
             transform: translate3d(0, 0, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 74px;
+            height: 74px;
+          }
+          .pip-cat img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            display: block;
           }
           .pip-cat.floating {
             animation: float 3.5s ease-in-out infinite;
@@ -915,7 +2364,7 @@
             color: #5d4037;
             text-align: center;
             line-height: 1.4;
-            max-width: 124px;
+            max-width: 130px;
             box-shadow: 0 3px 10px rgba(0,0,0,0.08);
           }
           .pip-right {
@@ -1067,7 +2516,7 @@
         pipWindow.document.body.innerHTML = `
           <div class="pip-left">
             <div class="pip-cat-wrap" id="pipCatWrap">
-              <div class="pip-cat floating" id="pipCat">${selectedCat}</div>
+              <div class="pip-cat floating" id="pipCat"></div>
             </div>
             <div class="pip-speech" id="pipSpeech"></div>
           </div>
@@ -1158,9 +2607,7 @@
           const pipTitle = pipWindow.document.getElementById('pipTitle');
           const count = tasks.length;
 
-          if (pipCatEl.textContent !== selectedCat) {
-            pipCatEl.textContent = selectedCat;
-          }
+          renderCatVisual(pipCatEl);
 
           const titleText = count > 0 ? `未完成任務（${count}）` : '未完成任務';
           if (pipTitle.textContent !== titleText) {
@@ -1173,18 +2620,19 @@
           }
           pipTimer.style.color = (remainingSeconds <= 60 && isRunning) ? '#e53935' : '#333';
 
-          const moods = catMoodMessages[selectedCat] || catMoodMessages['🐱'];
           let speechText = '';
           if (tempSpeechText) {
             speechText = tempSpeechText;
           } else if (isRunning) {
             if (remainingSeconds <= 60) {
-              speechText = moods.nervous;
+              speechText = speech.textContent;
             } else {
               speechText = `還有 ${formatRemainingLabel(remainingSeconds)}`;
             }
           } else {
-            speechText = count === 0 ? '目前沒任務～' : `還有 ${count} 件任務`;
+            speechText = getActiveImageObj()
+              ? speech.textContent
+              : (count === 0 ? '目前沒任務～' : `還有 ${count} 件任務`);
           }
           if (pipSpeech.textContent !== speechText) {
             pipSpeech.textContent = speechText;
@@ -1248,11 +2696,15 @@
         updatePipContent();
 
         pipCatEl.onclick = () => {
-          nextCatExpression();
-          if (pipCatEl.textContent !== selectedCat) {
-            pipCatEl.textContent = selectedCat;
+          if (getActiveImageObj()) {
+            registerCustomImageClick(() => pipCatController.triggerBounce());
+          } else {
+            const currentIndex = catOptions.indexOf(selectedCat);
+            const nextIndex = (currentIndex + 1) % catOptions.length;
+            selectCat(catOptions[nextIndex]);
+            pipCatController.triggerBounce();
           }
-          pipCatController.triggerBounce();
+          renderCatVisual(pipCatEl);
           updatePipContent();
         };
 
@@ -1291,6 +2743,7 @@
     });
 
     initCatSelector();
+    renderSavedGallery();
     updateTimerDisplay();
     render();
     startCatAutonomousMove();
