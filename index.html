@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>桌面小貓任務提醒</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background: #c8c4bc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+      padding: 28px 32px;
+      display: flex;
+      gap: 36px;
+      align-items: center;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    /* 左側：小貓 + 沙漏區 */
+    .left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 200px;
+    }
+
+    .shelf {
+      background: #e8d5b5;
+      border-radius: 12px;
+      padding: 16px 20px 12px;
+      box-shadow: 0 8px 0 #c4a87a, 0 12px 20px rgba(0,0,0,0.1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-area {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .cat-area:active { transform: scale(0.95) rotate(-3deg); }
+
+    .cat {
+      font-size: 72px;
+      line-height: 1;
+      transition: transform 0.3s;
+    }
+
+    .hourglass-wrap {
+      position: relative;
+      width: 48px;
+      height: 70px;
+    }
+
+    .hourglass {
+      font-size: 42px;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    /* 沙漏動畫 */
+    .sand-falling .hourglass {
+      animation: tip 2.5s ease-in-out infinite;
+    }
+    @keyframes tip {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(8deg); }
+    }
+
+    .notes {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 4px;
+    }
+    .note {
+      width: 36px;
+      height: 8px;
+      border-radius: 2px;
+    }
+    .note:nth-child(1) { background: #f8c4c4; }
+    .note:nth-child(2) { background: #f8e4a0; }
+    .note:nth-child(3) { background: #c4e4c4; }
+    .note:nth-child(4) { background: #c4d4f8; }
+
+    .speech {
+      margin-top: 16px;
+      background: #fff8f0;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #5d4037;
+      max-width: 200px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      line-height: 1.45;
+    }
+
+    /* 右側：任務清單 */
+    .right {
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: white;
+      font-size: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      outline: none;
+    }
+    input[type="text"]:focus {
+      box-shadow: 0 0 0 3px #ffcc80;
+    }
+
+    button {
+      background: #ffb74d;
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 0 18px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 2px 8px rgba(255,152,0,0.3);
+    }
+    button:hover { background: #ffa726; }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      font-size: 15px;
+      color: #333;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    li input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #ffb74d;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .empty {
+      text-align: center;
+      color: #999;
+      font-size: 14px;
+      padding: 30px 0;
+    }
+
+    .footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #aaa;
+      text-align: center;
+    }
+
+    /* 響應式 */
+    @media (max-width: 600px) {
+      .panel {
+        flex-direction: column;
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <!-- 左側小貓區 -->
+    <div class="left">
+      <div class="shelf">
+        <div class="cat-area" onclick="shake()">
+          <div class="cat" id="cat">🐱</div>
+          <div class="hourglass-wrap">
+            <span class="hourglass" id="hourglass">⏳</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="note"></div>
+          <div class="note"></div>
+          <div class="note"></div>
+          <div class="note"></div>
+        </div>
+      </div>
+      <div class="speech" id="speech">今天有什麼任務還沒完成呀？</div>
+    </div>
+
+    <!-- 右側任務區 -->
+    <div class="right">
+      <h1>待辦清單</h1>
+      <div class="input-area">
+        <input type="text" id="taskInput" placeholder="輸入任務後按 Enter..." />
+        <button onclick="addTask()">新增</button>
+      </div>
+      <ul id="taskList"></ul>
+      <div class="footer">資料存在瀏覽器 · 關掉重開還在</div>
+    </div>
+  </div>
+
+  <script>
+    const taskList = document.getElementById('taskList');
+    const taskInput = document.getElementById('taskInput');
+    const speech = document.getElementById('speech');
+    const cat = document.getElementById('cat');
+    const hourglass = document.getElementById('hourglass');
+    const hourglassWrap = document.querySelector('.hourglass-wrap');
+
+    let tasks = JSON.parse(localStorage.getItem('catTasks') || '[]');
+    const colors = ['#81c784', '#ffd54f', '#ff8a65', '#64b5f6', '#ba68c8', '#4db6ac'];
+
+    function save() {
+      localStorage.setItem('catTasks', JSON.stringify(tasks));
+      render();
+    }
+
+    function updateMood() {
+      const count = tasks.length;
+      hourglassWrap.classList.remove('sand-falling');
+
+      if (count === 0) {
+        speech.textContent = '太棒了！目前沒有未完成的任務，可以休息一下～';
+        cat.textContent = '😸';
+        hourglass.textContent = '⌛';
+      } else if (count <= 2) {
+        speech.textContent = `還有 ${count} 件任務喔，一起慢慢做～`;
+        cat.textContent = '😺';
+        hourglass.textContent = '⏳';
+        hourglassWrap.classList.add('sand-falling');
+      } else if (count <= 5) {
+        speech.textContent = `任務有點多了耶……沙漏開始滴答滴答了`;
+        cat.textContent = '😿';
+        hourglass.textContent = '⏳';
+        hourglassWrap.classList.add('sand-falling');
+      } else {
+        speech.textContent = `哇塞……${count} 件任務！小貓有點焦慮，沙漏掉得好快…`;
+        cat.textContent = '🙀';
+        hourglass.textContent = '⏳';
+        hourglassWrap.classList.add('sand-falling');
+      }
+    }
+
+    function render() {
+      taskList.innerHTML = '';
+      if (tasks.length === 0) {
+        taskList.innerHTML = '<div class="empty">目前沒有任務 ✨</div>';
+      } else {
+        tasks.forEach((task, index) => {
+          const li = document.createElement('li');
+          const color = colors[index % colors.length];
+          li.innerHTML = `
+            <input type="checkbox" onchange="completeTask(${index})">
+            <span>${task}</span>
+            <div class="dot" style="background:${color}"></div>
+          `;
+          taskList.appendChild(li);
+        });
+      }
+      updateMood();
+    }
+
+    function addTask() {
+      const text = taskInput.value.trim();
+      if (!text) return;
+      tasks.push(text);
+      taskInput.value = '';
+      save();
+    }
+
+    function completeTask(index) {
+      tasks.splice(index, 1);
+      save();
+    }
+
+    function shake() {
+      cat.style.transform = 'scale(1.15) rotate(-8deg)';
+      hourglass.style.transform = 'rotate(25deg)';
+      setTimeout(() => {
+        cat.style.transform = '';
+        hourglass.style.transform = '';
+      }, 300);
+    }
+
+    taskInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addTask();
+    });
+
+    render();
+  </script>
+</body>
+</html>
