@@ -36,6 +36,15 @@
       touch-action: manipulation;
     }
 
+    /* 裝置專屬按鈕顯示控制 */
+    .desktop-only { display: block; }
+    .mobile-only { display: none; }
+
+    @media (max-width: 780px), (pointer: coarse) {
+      .desktop-only { display: none; }
+      .mobile-only { display: block; }
+    }
+
     .app-layout {
       display: flex;
       flex-wrap: nowrap;
@@ -485,6 +494,13 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
 
+    .pip-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .pip-btn {
       width: 100%;
       background: linear-gradient(135deg, #f0a04b, #e08e3a);
@@ -495,11 +511,23 @@
       font-size: 15px;
       font-weight: 500;
       cursor: pointer;
-      margin-bottom: 10px;
       box-shadow: 0 6px 18px rgba(240, 160, 75, 0.35);
       transition: all 0.2s;
     }
     .pip-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(240, 160, 75, 0.45); }
+
+    .pip-btn-secondary {
+      width: 100%;
+      background: rgba(92, 107, 192, 0.92);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(92, 107, 192, 0.28);
+    }
 
     .tip { font-size: 12.5px; color: #666; margin-bottom: 16px; text-align: center; line-height: 1.5; }
     .input-area { display: flex; gap: 10px; margin-bottom: 16px; }
@@ -548,19 +576,19 @@
     .empty { text-align: center; color: #888; font-size: 14px; padding: 24px 0; }
     .footer { margin-top: 14px; font-size: 12px; color: #777; text-align: center; }
 
-    /* 手機版：頁內可拖曳懸浮小視窗 */
+    /* 手機版：頁內可拖曳懸浮小視窗（最高層級置頂） */
     .floating-mini-win {
       position: fixed;
       right: 12px;
       bottom: max(16px, env(safe-area-inset-bottom));
       width: min(330px, calc(100vw - 24px));
-      background: rgba(246, 244, 240, 0.94);
+      background: rgba(246, 244, 240, 0.95);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-radius: 20px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      z-index: 950;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      z-index: 9999;
       display: none;
       flex-direction: column;
       overflow: hidden;
@@ -571,16 +599,16 @@
       align-items: center;
       justify-content: space-between;
       padding: 8px 12px;
-      background: rgba(240, 160, 75, 0.22);
+      background: rgba(240, 160, 75, 0.24);
       cursor: move;
       touch-action: none;
       user-select: none;
     }
     .mini-header-title { font-size: 12.5px; font-weight: 600; color: #5d4037; }
-    .mini-header-actions { display: flex; gap: 6px; }
+    .mini-header-actions { display: flex; gap: 5px; }
     .mini-icon-btn {
       border: none;
-      background: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.86);
       color: #5d4037;
       width: 26px;
       height: 26px;
@@ -619,7 +647,7 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 1000;
+      z-index: 10000;
     }
     .bg-modal.open { display: flex; }
     .bg-modal-card {
@@ -773,6 +801,10 @@
   </style>
 </head>
 <body>
+  <!-- 隱藏的子母畫面 Video / Canvas（供手機系統級置頂使用） -->
+  <canvas id="sysPipCanvas" width="400" height="220" style="display:none;"></canvas>
+  <video id="sysPipVideo" muted playsinline style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px;"></video>
+
   <div class="app-layout">
     <div class="panel">
       <div class="left">
@@ -860,10 +892,15 @@
           </div>
         </div>
 
-        <button class="pip-btn" id="pipBtn" onclick="openPipWindow()">
-          📌 彈出置頂小視窗
-        </button>
-        <div class="tip" id="pipTip">桌面版 Chrome / Edge 會開啟獨立置頂視窗；手機版會開啟可拖曳的懸浮小視窗</div>
+        <div class="pip-btn-group">
+          <button class="pip-btn desktop-only" id="pipBtn" onclick="openPipWindow()">
+            📌 彈出置頂小視窗
+          </button>
+          <button class="pip-btn-secondary mobile-only" id="sysPipBtn" onclick="openSystemVideoPip()">
+            📺 浮在手機螢幕最上面（系統子母畫面）
+          </button>
+        </div>
+        <div class="tip" id="pipTip">點擊按鈕可彈出獨立的置頂小視窗，邊做事邊看小貓與倒數計時</div>
 
         <div class="input-area">
           <input type="text" id="taskInput" placeholder="輸入任務後按 Enter...">
@@ -898,8 +935,8 @@
           <p>電腦可用滑鼠滾輪縮放、手機可雙指捏合縮放與移動；也可用工具列的「＋／－／✋ 移動畫布」精準修邊。</p>
         </div>
         <div class="guide-item">
-          <div class="guide-item-title">5. 手機懸浮小視窗</div>
-          <p>點擊「彈出置頂小視窗」時，手機會開啟可自由拖曳與收合的頁內懸浮小視窗。</p>
+          <div class="guide-item-title">5. 手機浮在螢幕最上面</div>
+          <p>手機上點擊「📺 浮在手機螢幕最上面（系統子母畫面）」，支援的手機可將小貓與倒數時間浮在其他 App 之上。</p>
         </div>
         <div class="guide-note">
           💾 所有任務、圖片與雙性格設定皆自動儲存在本機瀏覽器中。
@@ -913,6 +950,7 @@
     <div class="mini-header" id="miniDragHandle">
       <span class="mini-header-title">🐾 懸浮小視窗（可拖曳）</span>
       <div class="mini-header-actions">
+        <button class="mini-icon-btn" title="浮在系統最上層" onclick="openSystemVideoPip()">📺</button>
         <button class="mini-icon-btn" id="miniCollapseBtn" onclick="toggleMiniWin()">—</button>
         <button class="mini-icon-btn" onclick="closeMiniWin()">×</button>
       </div>
@@ -1122,6 +1160,7 @@
     const taskInput = document.getElementById('taskInput');
     const catSelector = document.getElementById('catSelector');
     const pipBtn = document.getElementById('pipBtn');
+    const pipTip = document.getElementById('pipTip');
     const timerDisplay = document.getElementById('timerDisplay');
     const timerHoursInput = document.getElementById('timerHours');
     const timerMinutesInput = document.getElementById('timerMinutes');
@@ -1133,6 +1172,14 @@
     if (window.innerWidth <= 780) {
       document.getElementById('guideCard').classList.add('collapsed');
       document.getElementById('guideToggleBtn').textContent = '展開';
+    }
+
+    // 依裝置自動切換按鈕提示文字
+    const isMobileDevice = window.matchMedia('(max-width: 780px), (pointer: coarse)').matches;
+    if (pipTip) {
+      pipTip.textContent = isMobileDevice
+        ? '點「系統子母畫面」可把小貓與倒數計時轉成浮動視窗，切到其他 App 也能浮在螢幕最上面'
+        : '點擊按鈕可彈出獨立的置頂小視窗，邊做事邊看小貓與倒數計時';
     }
 
     // 去背編輯器元素與縮放狀態
@@ -1154,18 +1201,9 @@
     let isBgDrawing = false;
     let lastDrawPoint = null;
 
-    // 縮放與平移狀態
-    let bgZoom = 1;
-    let bgPanX = 0;
-    let bgPanY = 0;
-    let isPanning = false;
-    let panStartX = 0;
-    let panStartY = 0;
-    let panOriginX = 0;
-    let panOriginY = 0;
-    let pinchStartDist = 0;
-    let pinchStartZoom = 1;
-    let pinchStartCenter = null;
+    let bgZoom = 1, bgPanX = 0, bgPanY = 0;
+    let isPanning = false, panStartX = 0, panStartY = 0, panOriginX = 0, panOriginY = 0;
+    let pinchStartDist = 0, pinchStartZoom = 1, pinchStartCenter = null;
 
     let tasks = JSON.parse(localStorage.getItem('catTasks') || '[]');
     let selectedCat = localStorage.getItem('selectedCat') || '🐱';
@@ -1278,8 +1316,98 @@
     const colors = ['#81c784', '#ffd54f', '#ff8a65', '#64b5f6', '#ba68c8', '#4db6ac'];
     let moveInterval = null, mainCatController = null;
 
-    if (!('documentPictureInPicture' in window)) {
-      pipBtn.textContent = '📌 彈出懸浮小視窗（手機版）';
+    if (pipBtn && !('documentPictureInPicture' in window)) {
+      pipBtn.textContent = '📌 彈出頁內懸浮小視窗（可拖曳）';
+    }
+
+    // ---- 手機系統級置頂：Canvas → Video 子母畫面 (Picture-in-Picture) ----
+    const sysPipCanvas = document.getElementById('sysPipCanvas');
+    const sysPipCtx = sysPipCanvas.getContext('2d');
+    const sysPipVideo = document.getElementById('sysPipVideo');
+    let sysPipInterval = null;
+    let sysPipCachedImg = null;
+    let sysPipCachedSrc = '';
+
+    function drawSysPipFrame() {
+      const w = sysPipCanvas.width;
+      const h = sysPipCanvas.height;
+      sysPipCtx.fillStyle = '#f2ede6';
+      sysPipCtx.fillRect(0, 0, w, h);
+
+      sysPipCtx.strokeStyle = 'rgba(240, 160, 75, 0.55)';
+      sysPipCtx.lineWidth = 6;
+      sysPipCtx.strokeRect(3, 3, w - 6, h - 6);
+
+      const activeSrc = getActiveCustomImage();
+      if (activeSrc) {
+        if (sysPipCachedSrc !== activeSrc) {
+          sysPipCachedSrc = activeSrc;
+          sysPipCachedImg = new Image();
+          sysPipCachedImg.src = activeSrc;
+        }
+        if (sysPipCachedImg && sysPipCachedImg.complete) {
+          const maxS = 136;
+          const ratio = Math.min(maxS / (sysPipCachedImg.naturalWidth || 1), maxS / (sysPipCachedImg.naturalHeight || 1));
+          const dw = (sysPipCachedImg.naturalWidth || maxS) * ratio;
+          const dh = (sysPipCachedImg.naturalHeight || maxS) * ratio;
+          sysPipCtx.drawImage(sysPipCachedImg, 22 + (maxS - dw) / 2, (h - dh) / 2, dw, dh);
+        }
+      } else {
+        sysPipCtx.font = '96px sans-serif';
+        sysPipCtx.textAlign = 'center';
+        sysPipCtx.textBaseline = 'middle';
+        sysPipCtx.fillText(selectedCat, 90, h / 2 + 4);
+      }
+
+      sysPipCtx.textAlign = 'left';
+      sysPipCtx.textBaseline = 'middle';
+      sysPipCtx.fillStyle = (remainingSeconds <= 60 && isRunning) ? '#e53935' : '#333333';
+      sysPipCtx.font = 'bold 48px "Segoe UI", system-ui, sans-serif';
+      sysPipCtx.fillText(formatTimer(remainingSeconds), 174, 82);
+
+      sysPipCtx.fillStyle = '#6d4c41';
+      sysPipCtx.font = '20px "Microsoft JhengHei", system-ui, sans-serif';
+      const statusText = isRunning ? '倒數進行中' : '已暫停 / 待機';
+      sysPipCtx.fillText(`${statusText} · 任務 ${tasks.length} 件`, 176, 134);
+
+      if (tasks.length > 0) {
+        sysPipCtx.fillStyle = '#888888';
+        sysPipCtx.font = '16px "Microsoft JhengHei", system-ui, sans-serif';
+        const firstTask = tasks[0].length > 10 ? tasks[0].slice(0, 10) + '…' : tasks[0];
+        sysPipCtx.fillText(`待辦：${firstTask}`, 176, 168);
+      }
+    }
+
+    async function openSystemVideoPip() {
+      try {
+        drawSysPipFrame();
+        if (!sysPipVideo.srcObject) {
+          const stream = sysPipCanvas.captureStream(5);
+          sysPipVideo.srcObject = stream;
+        }
+        await sysPipVideo.play();
+
+        if (!sysPipInterval) {
+          sysPipInterval = setInterval(drawSysPipFrame, 500);
+        }
+
+        if (document.pictureInPictureEnabled && sysPipVideo.requestPictureInPicture) {
+          if (document.pictureInPictureElement === sysPipVideo) {
+            await document.exitPictureInPicture();
+          } else {
+            await sysPipVideo.requestPictureInPicture();
+          }
+        } else if (sysPipVideo.webkitSupportsPresentationMode && typeof sysPipVideo.webkitSetPresentationMode === 'function') {
+          const mode = sysPipVideo.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture';
+          sysPipVideo.webkitSetPresentationMode(mode);
+        } else {
+          showTempSpeech('此瀏覽器不支援系統子母畫面，已為你開啟頁內懸浮小視窗～', 4000);
+          openMiniWin();
+        }
+      } catch (err) {
+        showTempSpeech('未能開啟系統子母畫面，已為你開啟頁內懸浮小視窗～', 4000);
+        openMiniWin();
+      }
     }
 
     // ---- 強化去背編輯器（含縮放與平移） ----
@@ -1543,24 +1671,18 @@
       }
     }
 
-    // 電腦版滑鼠滾輪縮放
     canvasStage.addEventListener('wheel', (e) => {
       e.preventDefault();
-      const delta = e.deltaY < 0 ? 0.2 : -0.2;
-      adjustBgZoom(delta);
+      adjustBgZoom(e.deltaY < 0 ? 0.2 : -0.2);
     }, { passive: false });
 
-    // 手機雙指捏合縮放與平移
     canvasStage.addEventListener('touchstart', (e) => {
       if (e.touches.length === 2) {
         isBgDrawing = false;
         const [t1, t2] = e.touches;
         pinchStartDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
         pinchStartZoom = bgZoom;
-        pinchStartCenter = {
-          x: (t1.clientX + t2.clientX) / 2,
-          y: (t1.clientY + t2.clientY) / 2
-        };
+        pinchStartCenter = { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
         panOriginX = bgPanX;
         panOriginY = bgPanY;
       }
@@ -1581,30 +1703,21 @@
     }, { passive: false });
 
     canvasStage.addEventListener('touchend', (e) => {
-      if (e.touches.length < 2) {
-        pinchStartDist = 0;
-        pinchStartCenter = null;
-      }
+      if (e.touches.length < 2) { pinchStartDist = 0; pinchStartCenter = null; }
     }, { passive: true });
 
-    // 阻止右鍵選單，讓右鍵可拖曳畫布
     canvasStage.addEventListener('contextmenu', (e) => e.preventDefault());
 
     canvasStage.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'touch' && pinchStartDist > 0) return;
-
-      // 移動畫布模式，或電腦中鍵／右鍵拖曳
       if (bgTool === 'pan' || e.button === 1 || e.button === 2) {
         isPanning = true;
-        panStartX = e.clientX;
-        panStartY = e.clientY;
-        panOriginX = bgPanX;
-        panOriginY = bgPanY;
+        panStartX = e.clientX; panStartY = e.clientY;
+        panOriginX = bgPanX; panOriginY = bgPanY;
         bgCanvas.style.cursor = 'grabbing';
         canvasStage.setPointerCapture(e.pointerId);
         return;
       }
-
       if (e.target !== bgCanvas) return;
       const pt = getCanvasPoint(e.clientX, e.clientY);
       if (bgTool === 'wand') {
@@ -2088,12 +2201,20 @@
           * { box-sizing: border-box; }
           body { margin: 0; background: #b8b4ac; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; display: flex; align-items: center; padding: 12px 14px; height: 100vh; gap: 14px; overflow: hidden; }
           .pip-left { display: flex; flex-direction: column; align-items: center; min-width: 112px; }
-          .pip-cat { font-size: 64px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 74px; height: 74px; }
+          .pip-cat-wrap { width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; }
+          .pip-cat { font-size: 64px; line-height: 1; cursor: pointer; user-select: none; display: flex; align-items: center; justify-content: center; width: 74px; height: 74px; will-change: transform; }
           .pip-cat img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
-          .pip-speech { margin-top: 6px; background: #fff8f0; border-radius: 12px; padding: 6px 10px; font-size: 12px; color: #5d4037; text-align: center; max-width: 130px; }
+          .pip-cat.floating { animation: float 3.5s ease-in-out infinite; }
+          @keyframes float {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+            25% { transform: translate3d(0, -6px, 0) rotate(-3deg); }
+            50% { transform: translate3d(0, -3px, 0) rotate(2deg); }
+            75% { transform: translate3d(0, -8px, 0) rotate(-2deg); }
+          }
+          .pip-speech { margin-top: 6px; background: #fff8f0; border-radius: 12px; padding: 6px 10px; font-size: 12px; color: #5d4037; text-align: center; max-width: 130px; line-height: 1.4; }
           .pip-right { flex: 1; display: flex; flex-direction: column; height: 100%; min-width: 0; gap: 10px; }
           .pip-card { background: rgba(255,255,255,0.55); border-radius: 14px; padding: 10px 12px; }
-          .pip-timer { font-size: 36px; font-weight: 700; text-align: center; margin-bottom: 8px; }
+          .pip-timer { font-size: 36px; font-weight: 700; text-align: center; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
           .pip-controls { display: flex; gap: 5px; justify-content: center; }
           .pip-controls button { border: none; border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
           .pip-task-list { flex: 1; overflow-y: auto; max-height: 150px; }
@@ -2101,7 +2222,12 @@
         `;
         pipWindow.document.head.appendChild(style);
         pipWindow.document.body.innerHTML = `
-          <div class="pip-left"><div class="pip-cat" id="pipCat"></div><div class="pip-speech" id="pipSpeech"></div></div>
+          <div class="pip-left">
+            <div class="pip-cat-wrap" id="pipCatWrap">
+              <div class="pip-cat floating" id="pipCat"></div>
+            </div>
+            <div class="pip-speech" id="pipSpeech"></div>
+          </div>
           <div class="pip-right">
             <div class="pip-card">
               <div class="pip-timer" id="pipTimer">00:00:00</div>
@@ -2119,11 +2245,33 @@
         pipWindow.document.getElementById('pipStart').onclick = () => startTimer();
         pipWindow.document.getElementById('pipPause').onclick = () => pauseTimer();
         pipWindow.document.getElementById('pipReset').onclick = () => resetTimer();
+
+        const pipCatWrapEl = pipWindow.document.getElementById('pipCatWrap');
         const pipCatEl = pipWindow.document.getElementById('pipCat');
+
+        // 1. 綁定滑鼠跟隨與浮動互動
+        const pipCatController = bindMouseFollow(pipWindow, pipWindow.document, pipCatWrapEl, pipCatEl, {
+          maxDistance: 160,
+          maxOffset: 12
+        });
+
+        // 2. 綁定點擊事件（彈跳＋台詞）
+        pipCatEl.onclick = () => {
+          if (getActiveImageObj()) {
+            registerCustomImageClick(() => pipCatController.triggerBounce());
+          } else {
+            pipCatController.triggerBounce();
+            showCatMoodMessage(selectedCat);
+          }
+          syncPip();
+        };
+
         const syncPip = () => {
           if (pipWindow.closed) return;
           renderCatVisual(pipCatEl);
-          pipWindow.document.getElementById('pipTimer').textContent = formatTimer(remainingSeconds);
+          const timerEl = pipWindow.document.getElementById('pipTimer');
+          timerEl.textContent = formatTimer(remainingSeconds);
+          timerEl.style.color = (remainingSeconds <= 60 && isRunning) ? '#e53935' : '#333';
           pipWindow.document.getElementById('pipSpeech').textContent = speech.textContent;
           const listEl = pipWindow.document.getElementById('pipTaskList');
           listEl.innerHTML = '';
@@ -2139,7 +2287,14 @@
           });
         };
         syncPip();
-        const iv = setInterval(() => { if (pipWindow.closed) clearInterval(iv); else syncPip(); }, 400);
+        const iv = setInterval(() => {
+          if (pipWindow.closed) {
+            clearInterval(iv);
+            pipCatController.destroy();
+          } else {
+            syncPip();
+          }
+        }, 400);
       } catch {
         openMiniWin();
       }
