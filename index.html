@@ -2,19 +2,43 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#b8b4ac">
   <title>桌面小貓任務提醒</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
       background: #b8b4ac;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 24px;
+      align-items: flex-start;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+
+    button, label, input, select {
+      touch-action: manipulation;
+    }
+
+    .app-layout {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+      max-width: 1220px;
+      margin: auto 0;
     }
 
     .panel {
@@ -27,9 +51,103 @@
       display: flex;
       gap: 36px;
       align-items: flex-start;
-      max-width: 900px;
+      max-width: 880px;
+      flex: 1;
+      min-width: 0;
       width: 100%;
       border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* 旁邊的基礎使用教學卡片 */
+    .guide-card {
+      width: 300px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+      padding: 22px 22px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #444;
+      position: sticky;
+      top: 24px;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .guide-header h2 {
+      font-size: 16px;
+      color: #3d3d3d;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guide-toggle-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.72);
+      color: #5d4037;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-family: inherit;
+    }
+    .guide-toggle-btn:hover {
+      background: #fff;
+    }
+
+    .guide-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guide-card.collapsed .guide-body {
+      display: none;
+    }
+    .guide-card.collapsed .guide-header {
+      margin-bottom: 0;
+    }
+
+    .guide-item {
+      background: rgba(255, 255, 255, 0.68);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      line-height: 1.5;
+    }
+
+    .guide-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #5d4037;
+      margin-bottom: 3px;
+    }
+
+    .guide-item p {
+      font-size: 12px;
+      color: #555;
+      margin: 0;
+    }
+
+    .guide-note {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: #6d4c41;
+      background: rgba(240, 160, 75, 0.15);
+      border-radius: 11px;
+      padding: 8px 10px;
+      line-height: 1.45;
+      text-align: center;
     }
 
     .left {
@@ -38,6 +156,7 @@
       align-items: center;
       min-width: 240px;
       max-width: 264px;
+      width: 100%;
     }
 
     .cat-wrap {
@@ -53,6 +172,7 @@
       line-height: 1;
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
       filter: drop-shadow(0 10px 16px rgba(0,0,0,0.1));
       will-change: transform;
       transform: translate3d(0, 0, 0);
@@ -89,7 +209,7 @@
       padding: 12px 16px;
       font-size: 14px;
       color: #5d4037;
-      max-width: 244px;
+      max-width: 280px;
       width: 100%;
       text-align: center;
       line-height: 1.5;
@@ -113,13 +233,13 @@
       flex-wrap: wrap;
       gap: 7px;
       justify-content: center;
-      max-width: 244px;
+      max-width: 280px;
     }
 
     .cat-option {
       font-size: 26px;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -131,7 +251,7 @@
     }
     .cat-option:hover {
       background: rgba(255,255,255,0.9);
-      transform: scale(1.1);
+      transform: scale(1.08);
     }
     .cat-option.active {
       border-color: #f0a04b;
@@ -145,14 +265,14 @@
       flex-direction: column;
       gap: 8px;
       width: 100%;
-      max-width: 244px;
+      max-width: 280px;
     }
 
     .upload-btn, .reset-cat-btn {
       border: none;
       border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 10px 12px;
+      font-size: 13.5px;
       cursor: pointer;
       transition: all 0.2s;
       text-align: center;
@@ -173,17 +293,17 @@
     .reset-cat-btn {
       background: rgba(224, 224, 224, 0.8);
       color: #555;
-      font-size: 12px;
+      font-size: 12.5px;
     }
     .reset-cat-btn:hover {
       background: rgba(210, 210, 210, 0.95);
     }
 
-    /* 自訂圖片：雙性格設定與目前情緒狀態 */
+    /* 自訂圖片：可折疊的雙性格設定與目前情緒狀態 */
     .persona-box {
       background: rgba(255, 255, 255, 0.65);
       border-radius: 14px;
-      padding: 10px 11px;
+      padding: 10px 12px;
       display: none;
       flex-direction: column;
       gap: 8px;
@@ -192,33 +312,72 @@
     .persona-box.visible {
       display: flex;
     }
+    .persona-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .persona-header-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #5d4037;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .persona-toggle-btn {
+      border: none;
+      background: rgba(240, 160, 75, 0.18);
+      color: #6d4c41;
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .persona-toggle-btn:hover {
+      background: rgba(240, 160, 75, 0.32);
+    }
+    .persona-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .persona-box.collapsed .persona-body {
+      display: none;
+    }
     .persona-row {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
     .persona-label {
-      font-size: 11.5px;
+      font-size: 12px;
       color: #5d4037;
       font-weight: 600;
     }
     .persona-select {
       width: 100%;
-      padding: 6px 8px;
+      padding: 8px 10px;
       border: 1px solid rgba(0,0,0,0.08);
       border-radius: 9px;
       background: #fff;
       color: #3d3d3d;
-      font-size: 12.5px;
+      font-size: 14px;
       font-family: inherit;
       outline: none;
       cursor: pointer;
     }
     .mood-status {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #6d4c41;
       background: rgba(240, 160, 75, 0.14);
-      padding: 6px 9px;
+      padding: 7px 10px;
       border-radius: 9px;
       display: flex;
       justify-content: space-between;
@@ -228,7 +387,7 @@
       color: #d97706;
     }
     .mood-rule-hint {
-      font-size: 11px;
+      font-size: 11.5px;
       color: #777;
       line-height: 1.45;
     }
@@ -237,7 +396,7 @@
     .saved-gallery-box {
       background: rgba(255, 255, 255, 0.55);
       border-radius: 14px;
-      padding: 9px 10px;
+      padding: 10px 11px;
       display: none;
       flex-direction: column;
       gap: 7px;
@@ -258,9 +417,9 @@
       border: none;
       background: transparent;
       color: #999;
-      font-size: 11px;
+      font-size: 11.5px;
       cursor: pointer;
-      padding: 2px 4px;
+      padding: 2px 6px;
       border-radius: 6px;
     }
     .clear-all-btn:hover {
@@ -275,8 +434,8 @@
     }
     .saved-thumb {
       position: relative;
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 11px;
       background:
         linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
@@ -312,13 +471,13 @@
       position: absolute;
       top: -6px;
       right: -6px;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       border: none;
       background: #e57373;
       color: #fff;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1;
       display: flex;
       align-items: center;
@@ -334,7 +493,8 @@
 
     .right {
       flex: 1;
-      min-width: 300px;
+      min-width: 0;
+      width: 100%;
     }
 
     h1 {
@@ -348,7 +508,7 @@
       background: rgba(255,255,255,0.75);
       border-radius: 18px;
       padding: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.06);
     }
 
@@ -372,10 +532,12 @@
     .timer-controls button {
       border: none;
       border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 14px;
+      padding: 10px 18px;
+      font-size: 14.5px;
       cursor: pointer;
       transition: all 0.2s;
+      flex: 1;
+      max-width: 110px;
     }
 
     .btn-start { background: #81c784; color: white; }
@@ -397,12 +559,12 @@
     }
 
     .timer-set input {
-      width: 56px;
-      padding: 6px 6px;
+      width: 60px;
+      padding: 8px 6px;
       border: none;
       border-radius: 8px;
       text-align: center;
-      font-size: 15px;
+      font-size: 16px;
       background: white;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
@@ -448,11 +610,12 @@
 
     input[type="text"] {
       flex: 1;
-      padding: 12px 16px;
+      min-width: 0;
+      padding: 12px 14px;
       border: none;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.92);
-      font-size: 15px;
+      font-size: 16px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.06);
       outline: none;
     }
@@ -467,7 +630,9 @@
       border-radius: 14px;
       padding: 0 18px;
       font-size: 15px;
+      font-weight: 500;
       cursor: pointer;
+      flex-shrink: 0;
       box-shadow: 0 4px 12px rgba(240, 160, 75, 0.3);
     }
 
@@ -479,11 +644,12 @@
       gap: 12px;
       background: rgba(255, 255, 255, 0.92);
       border-radius: 14px;
-      padding: 12px 16px;
+      padding: 13px 16px;
       margin-bottom: 9px;
       box-shadow: 0 3px 10px rgba(0,0,0,0.05);
       font-size: 15px;
       animation: fadeIn 0.3s ease;
+      word-break: break-word;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
@@ -491,8 +657,8 @@
     }
 
     li input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       accent-color: #f0a04b;
       cursor: pointer;
       flex-shrink: 0;
@@ -516,7 +682,7 @@
     .footer {
       margin-top: 14px;
       font-size: 12px;
-      color: #999;
+      color: #777;
       text-align: center;
     }
 
@@ -530,7 +696,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 14px;
       z-index: 1000;
     }
     .bg-modal.open {
@@ -539,13 +705,15 @@
     .bg-modal-card {
       background: #f6f4f0;
       border-radius: 24px;
-      padding: 22px 24px;
+      padding: 20px;
       width: 100%;
       max-width: 560px;
+      max-height: 92dvh;
+      overflow-y: auto;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .bg-modal-header {
       display: flex;
@@ -553,14 +721,15 @@
       justify-content: space-between;
     }
     .bg-modal-header h2 {
-      font-size: 17px;
+      font-size: 16px;
       color: #3d3d3d;
       font-weight: 600;
     }
     .bg-close-btn {
       border: none;
       background: transparent;
-      font-size: 20px;
+      font-size: 24px;
+      line-height: 1;
       color: #777;
       cursor: pointer;
       padding: 2px 6px;
@@ -568,7 +737,7 @@
     .bg-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
     }
     .tool-btn {
@@ -576,8 +745,8 @@
       background: #fff;
       color: #444;
       border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 13px;
+      padding: 7px 11px;
+      font-size: 12.5px;
       cursor: pointer;
       transition: all 0.15s;
       font-family: inherit;
@@ -602,12 +771,12 @@
     .bg-sliders {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
       font-size: 12.5px;
       color: #555;
       align-items: center;
       background: rgba(255, 255, 255, 0.7);
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 12px;
     }
     .slider-group {
@@ -615,7 +784,7 @@
       align-items: center;
       gap: 8px;
       flex: 1;
-      min-width: 180px;
+      min-width: 160px;
     }
     .slider-group input[type="range"] {
       flex: 1;
@@ -627,9 +796,9 @@
       justify-content: center;
       border-radius: 16px;
       overflow: hidden;
-      min-height: 260px;
-      max-height: 360px;
-      padding: 12px;
+      min-height: 220px;
+      max-height: 45dvh;
+      padding: 10px;
       border: 1px solid rgba(0, 0, 0, 0.08);
       background-color: #ffffff;
       background-image:
@@ -642,7 +811,7 @@
     }
     #bgEditorCanvas {
       max-width: 100%;
-      max-height: 336px;
+      max-height: 40dvh;
       cursor: crosshair;
       touch-action: none;
       display: block;
@@ -660,7 +829,7 @@
     .btn-cancel {
       border: none;
       border-radius: 12px;
-      padding: 9px 18px;
+      padding: 10px 18px;
       background: #e0e0e0;
       color: #555;
       font-size: 14px;
@@ -669,7 +838,7 @@
     .btn-apply {
       border: none;
       border-radius: 12px;
-      padding: 9px 20px;
+      padding: 10px 20px;
       background: #f0a04b;
       color: #fff;
       font-size: 14px;
@@ -678,108 +847,202 @@
       box-shadow: 0 4px 12px rgba(240, 160, 75, 0.3);
     }
 
-    @media (max-width: 640px) {
-      .panel { flex-direction: column; gap: 24px; padding: 24px 20px; align-items: center; }
-      .cat-emoji { font-size: 96px; width: 104px; height: 104px; }
+    @media (max-width: 1024px) {
+      .app-layout {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+      .guide-card {
+        width: 100%;
+        max-width: 880px;
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      }
+      .panel {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 16px;
+        border-radius: 24px;
+        align-items: center;
+      }
+      .left {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .cat-wrap {
+        width: 112px;
+        height: 112px;
+      }
+      .cat-emoji {
+        font-size: 92px;
+        width: 100px;
+        height: 100px;
+      }
+      h1 {
+        text-align: center;
+      }
+      .timer-display {
+        font-size: 36px;
+      }
+      .guide-card {
+        border-radius: 24px;
+        padding: 18px 16px;
+      }
+      .bg-modal-card {
+        padding: 16px;
+        border-radius: 20px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="panel">
-    <div class="left">
-      <div class="cat-wrap" id="catWrap">
-        <div class="cat-emoji floating" id="catEmoji" onclick="handleMainCatClick()">🐱</div>
+  <div class="app-layout">
+    <!-- 主功能面板 -->
+    <div class="panel">
+      <div class="left">
+        <div class="cat-wrap" id="catWrap">
+          <div class="cat-emoji floating" id="catEmoji" onclick="handleMainCatClick()">🐱</div>
+        </div>
+        <div class="speech" id="speech">今天有什麼任務還沒完成呀？</div>
+        <div class="cat-selector" id="catSelector"></div>
+
+        <div class="cat-upload-area">
+          <label class="upload-btn" for="catImageInput">🖼️ 上傳圖片替換（支援去背）</label>
+          <input type="file" id="catImageInput" accept="image/*" style="display:none;">
+          <button class="reset-cat-btn" id="resetCatImgBtn" onclick="useDefaultEmojiCat()" style="display:none;">↩ 切換回預設小貓</button>
+
+          <!-- 上傳圖片專屬：可折疊的最多兩個性格設定 -->
+          <div class="persona-box" id="personaBox">
+            <div class="persona-header" onclick="togglePersonaBox()">
+              <span class="persona-header-title" id="personaHeaderTitle">🎭 性格（開朗）</span>
+              <button type="button" class="persona-toggle-btn" id="personaToggleBtn">收合</button>
+            </div>
+            <div class="persona-body">
+              <div class="persona-row">
+                <div class="persona-label">主要性格</div>
+                <select class="persona-select" id="personalitySelect1" onchange="updateActiveImagePersonalities()">
+                  <option value="cheerful">開朗</option>
+                  <option value="cold">冷漠</option>
+                  <option value="shy">害羞</option>
+                  <option value="timid">膽小</option>
+                  <option value="sharp">毒舌</option>
+                  <option value="silent">沉默</option>
+                  <option value="innocent">單純</option>
+                </select>
+              </div>
+              <div class="persona-row">
+                <div class="persona-label">副性格（選填，可融合台詞）</div>
+                <select class="persona-select" id="personalitySelect2" onchange="updateActiveImagePersonalities()">
+                  <option value="">無（單一性格）</option>
+                  <option value="cheerful">開朗</option>
+                  <option value="cold">冷漠</option>
+                  <option value="shy">害羞</option>
+                  <option value="timid">膽小</option>
+                  <option value="sharp">毒舌</option>
+                  <option value="silent">沉默</option>
+                  <option value="innocent">單純</option>
+                </select>
+              </div>
+              <div class="mood-status">
+                <span>目前情緒</span>
+                <strong id="currentMoodLabel">開心</strong>
+              </div>
+              <div class="mood-rule-hint">
+                靠近圖片：隨機開心／害羞<br>
+                完成任務：誇獎<br>
+                30 分鐘沒靠近：悲傷<br>
+                連點超過 10 次：生氣
+              </div>
+            </div>
+          </div>
+
+          <!-- 已儲存的自訂圖片庫 -->
+          <div class="saved-gallery-box" id="savedGalleryBox">
+            <div class="saved-gallery-header">
+              <span id="savedGalleryTitle">已儲存圖片（0）</span>
+              <button class="clear-all-btn" onclick="clearAllSavedImages()">清空全部</button>
+            </div>
+            <div class="saved-gallery-grid" id="savedGalleryGrid"></div>
+          </div>
+        </div>
       </div>
-      <div class="speech" id="speech">今天有什麼任務還沒完成呀？</div>
-      <div class="cat-selector" id="catSelector"></div>
 
-      <div class="cat-upload-area">
-        <label class="upload-btn" for="catImageInput">🖼️ 上傳圖片替換（支援去背）</label>
-        <input type="file" id="catImageInput" accept="image/*" style="display:none;">
-        <button class="reset-cat-btn" id="resetCatImgBtn" onclick="useDefaultEmojiCat()" style="display:none;">↩ 切換回預設小貓</button>
+      <div class="right">
+        <h1>待辦清單 + 倒數計時</h1>
 
-        <!-- 上傳圖片專屬：最多兩個性格設定 -->
-        <div class="persona-box" id="personaBox">
-          <div class="persona-row">
-            <div class="persona-label">主要性格</div>
-            <select class="persona-select" id="personalitySelect1" onchange="updateActiveImagePersonalities()">
-              <option value="cheerful">開朗</option>
-              <option value="cold">冷漠</option>
-              <option value="shy">害羞</option>
-              <option value="timid">膽小</option>
-              <option value="sharp">毒舌</option>
-              <option value="silent">沉默</option>
-              <option value="innocent">單純</option>
-            </select>
+        <div class="timer-box">
+          <div class="timer-display" id="timerDisplay">00:00:00</div>
+          <div class="timer-controls">
+            <button class="btn-start" onclick="startTimer()">開始</button>
+            <button class="btn-pause" onclick="pauseTimer()">暫停</button>
+            <button class="btn-reset" onclick="resetTimer()">重置</button>
           </div>
-          <div class="persona-row">
-            <div class="persona-label">副性格（選填，可融合台詞）</div>
-            <select class="persona-select" id="personalitySelect2" onchange="updateActiveImagePersonalities()">
-              <option value="">無（單一性格）</option>
-              <option value="cheerful">開朗</option>
-              <option value="cold">冷漠</option>
-              <option value="shy">害羞</option>
-              <option value="timid">膽小</option>
-              <option value="sharp">毒舌</option>
-              <option value="silent">沉默</option>
-              <option value="innocent">單純</option>
-            </select>
-          </div>
-          <div class="mood-status">
-            <span>目前情緒</span>
-            <strong id="currentMoodLabel">開心</strong>
-          </div>
-          <div class="mood-rule-hint">
-            靠近圖片：隨機開心／害羞<br>
-            完成任務：誇獎<br>
-            30 分鐘沒靠近：悲傷<br>
-            連點超過 10 次：生氣
+          <div class="timer-set">
+            設定
+            <input type="number" id="timerHours" inputmode="numeric" value="0" min="0" max="99">
+            小時
+            <input type="number" id="timerMinutes" inputmode="numeric" value="0" min="0" max="59">
+            分鐘
           </div>
         </div>
 
-        <!-- 已儲存的自訂圖片庫 -->
-        <div class="saved-gallery-box" id="savedGalleryBox">
-          <div class="saved-gallery-header">
-            <span id="savedGalleryTitle">已儲存圖片（0）</span>
-            <button class="clear-all-btn" onclick="clearAllSavedImages()">清空全部</button>
-          </div>
-          <div class="saved-gallery-grid" id="savedGalleryGrid"></div>
+        <button class="pip-btn" id="pipBtn" onclick="openPipWindow()">
+          📌 彈出置頂小視窗
+        </button>
+        <div class="tip" id="pipTip">點擊後會浮在桌面角落，切換視窗也不會被蓋住<br>（需使用桌面版 Chrome 或 Edge）</div>
+
+        <div class="input-area">
+          <input type="text" id="taskInput" placeholder="輸入任務後按 Enter...">
+          <button class="add-btn" onclick="addTask()">新增</button>
         </div>
+
+        <ul id="taskList"></ul>
+        <div class="footer">任務、圖片與雙性格設定都會自動儲存</div>
       </div>
     </div>
 
-    <div class="right">
-      <h1>待辦清單 + 倒數計時</h1>
-
-      <div class="timer-box">
-        <div class="timer-display" id="timerDisplay">00:00:00</div>
-        <div class="timer-controls">
-          <button class="btn-start" onclick="startTimer()">開始</button>
-          <button class="btn-pause" onclick="pauseTimer()">暫停</button>
-          <button class="btn-reset" onclick="resetTimer()">重置</button>
+    <!-- 右側：基礎使用教學 -->
+    <aside class="guide-card" id="guideCard">
+      <div class="guide-header" onclick="toggleGuideCard()">
+        <h2>📖 基礎使用教學</h2>
+        <button type="button" class="guide-toggle-btn" id="guideToggleBtn">收合</button>
+      </div>
+      <div class="guide-body">
+        <div class="guide-item">
+          <div class="guide-item-title">1. 倒數計時</div>
+          <p>輸入小時與分鐘，點擊「開始」啟動倒數；時間到會跳出提醒（需允許瀏覽器通知）。</p>
         </div>
-        <div class="timer-set">
-          設定
-          <input type="number" id="timerHours" value="0" min="0" max="99">
-          小時
-          <input type="number" id="timerMinutes" value="0" min="0" max="59">
-          分鐘
+        <div class="guide-item">
+          <div class="guide-item-title">2. 待辦清單</div>
+          <p>輸入任務按 Enter 或點「新增」。完成後勾選核取方塊即可移除任務並獲得誇獎。</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-title">3. 切換小貓與互動</div>
+          <p>點選 Emoji 可切換小貓表情；桌面版滑鼠靠近、手機版滑動或點擊小貓，都會互動並跳出台詞。</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-title">4. 上傳圖片與去背</div>
+          <p>點擊「上傳圖片替換」後會開啟編輯視窗，支援「自動去背」、橡皮擦、點選去背與還原筆刷，手指也可直接塗抹。</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-title">5. 雙性格融合台詞</div>
+          <p>每張圖片最多可選「主要性格＋副性格」（可折疊收合），選兩種不同性格會融合出新台詞，並依互動自動切換情緒。</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-title">6. 手機使用與置頂視窗</div>
+          <p>手機瀏覽器可透過選單「加入主畫面」當成小工具使用；置頂小視窗則支援桌面版 Chrome / Edge。</p>
+        </div>
+        <div class="guide-note">
+          💾 所有任務、圖片與雙性格設定皆自動儲存在本機瀏覽器中。
         </div>
       </div>
-
-      <button class="pip-btn" id="pipBtn" onclick="openPipWindow()">
-        📌 彈出置頂小視窗
-      </button>
-      <div class="tip" id="pipTip">點擊後會浮在桌面角落，切換視窗也不會被蓋住<br>（需使用桌面版 Chrome 或 Edge）</div>
-
-      <div class="input-area">
-        <input type="text" id="taskInput" placeholder="輸入任務後按 Enter...">
-        <button class="add-btn" onclick="addTask()">新增</button>
-      </div>
-
-      <ul id="taskList"></ul>
-      <div class="footer">任務、圖片與雙性格設定都會自動儲存</div>
-    </div>
+    </aside>
   </div>
 
   <!-- 圖片去背編輯彈窗 -->
@@ -816,7 +1079,7 @@
         <canvas id="bgEditorCanvas"></canvas>
       </div>
 
-      <div class="bg-hint">提示：套用後可於左側為這張圖片設定最多兩個性格，融合後將產生全新台詞</div>
+      <div class="bg-hint">提示：手機上可直接用手指塗抹去背，套用後可設定雙性格</div>
 
       <div class="bg-modal-actions">
         <button class="btn-cancel" onclick="closeBgModal()">取消</button>
@@ -826,6 +1089,21 @@
   </div>
 
   <script>
+    function toggleGuideCard() {
+      const card = document.getElementById('guideCard');
+      const btn = document.getElementById('guideToggleBtn');
+      const collapsed = card.classList.toggle('collapsed');
+      btn.textContent = collapsed ? '展開' : '收合';
+    }
+
+    function togglePersonaBox() {
+      const box = document.getElementById('personaBox');
+      const btn = document.getElementById('personaToggleBtn');
+      const collapsed = box.classList.toggle('collapsed');
+      btn.textContent = collapsed ? '展開' : '收合';
+      localStorage.setItem('personaBoxCollapsed', collapsed ? '1' : '0');
+    }
+
     const catOptions = ['🐱', '😺', '😸', '😹', '😻', '😼', '😽', '🙀', '😿', '😾'];
 
     // 7 種性格 × 5 種情緒（單一性格句庫，每組 5 句）
@@ -928,7 +1206,7 @@
         ],
         shy: [
           '呀…別靠這麼近盯著我看啦，臉都要燒起來了…',
-          '滑鼠突然靠近…我、我不知道該怎麼反應啦…',
+          '突然靠近…我、我不知道該怎麼反應啦…',
           '那個…心跳聲是不是太大聲了…好丟臉…',
           '可以…再多待一會兒嗎？啊、當我沒說！',
           '嗚…被你看得好緊張，可是又不想躲開…'
@@ -1017,7 +1295,7 @@
       },
       silent: {
         angry: [
-          '……（靜靜盯著你的滑鼠）',
+          '……（靜靜盯著你）',
           '……（輕輕皺起眉頭）',
           '……別點了。',
           '……（默默往後退了一步）',
@@ -1070,7 +1348,7 @@
         happy: [
           '耶！你來找我玩了，像在開派對一樣開心耶！',
           '哇～好開心喔！我們一起來玩破關遊戲吧！',
-          '看到你的滑鼠靠過來就像撿到一顆星星一樣棒！',
+          '看到你靠過來就像撿到一顆星星一樣棒！',
           '只要你在這裡，我就覺得什麼都很新鮮有趣！',
           '嘻嘻，今天一定會是非常非常美好的一天！'
         ],
@@ -1307,6 +1585,8 @@
     const catImageInput = document.getElementById('catImageInput');
     const resetCatImgBtn = document.getElementById('resetCatImgBtn');
     const personaBox = document.getElementById('personaBox');
+    const personaHeaderTitle = document.getElementById('personaHeaderTitle');
+    const personaToggleBtn = document.getElementById('personaToggleBtn');
     const personalitySelect1 = document.getElementById('personalitySelect1');
     const personalitySelect2 = document.getElementById('personalitySelect2');
     const currentMoodLabel = document.getElementById('currentMoodLabel');
@@ -1322,6 +1602,18 @@
     const timerDisplay = document.getElementById('timerDisplay');
     const timerHoursInput = document.getElementById('timerHours');
     const timerMinutesInput = document.getElementById('timerMinutes');
+
+    // 初始化性格設定折疊狀態
+    if (localStorage.getItem('personaBoxCollapsed') === '1') {
+      personaBox.classList.add('collapsed');
+      personaToggleBtn.textContent = '展開';
+    }
+
+    // 手機小螢幕預設收合右側教學卡片
+    if (window.innerWidth <= 680) {
+      document.getElementById('guideCard').classList.add('collapsed');
+      document.getElementById('guideToggleBtn').textContent = '展開';
+    }
 
     // 去背編輯器元素
     const bgModal = document.getElementById('bgModal');
@@ -1426,9 +1718,7 @@
       const obj = getActiveImageObj();
       if (!obj) return;
       currentCustomEmotion = emotion;
-      if (currentMoodLabel) {
-        currentMoodLabel.textContent = emotionLabels[emotion] || '開心';
-      }
+      updatePersonaControls();
       const line = getNextPersonaLine(obj.personalities, emotion);
       showTempSpeech(line, duration);
     }
@@ -1479,8 +1769,14 @@
       const p2 = obj.personalities[1] || '';
       personalitySelect1.value = p1;
       personalitySelect2.value = p2 === p1 ? '' : p2;
+      const moodText = emotionLabels[currentCustomEmotion] || '開心';
       if (currentMoodLabel) {
-        currentMoodLabel.textContent = emotionLabels[currentCustomEmotion] || '開心';
+        currentMoodLabel.textContent = moodText;
+      }
+      if (personaHeaderTitle) {
+        const names = obj.personalities.map(p => personalityLabels[p] || '開朗').join('＋');
+        personaHeaderTitle.textContent = `🎭 性格（${names}｜${moodText}）`;
+        personaHeaderTitle.title = `性格：${names}｜目前情緒：${moodText}`;
       }
     }
 
@@ -1527,8 +1823,8 @@
 
     if (!('documentPictureInPicture' in window)) {
       pipBtn.disabled = true;
-      pipBtn.textContent = '目前瀏覽器不支援置頂小視窗';
-      pipTip.textContent = '請使用桌面版 Chrome 或 Edge 開啟此功能';
+      pipBtn.textContent = '目前裝置不支援置頂小視窗';
+      pipTip.textContent = '手機版請直接保留本頁或「加入主畫面」使用';
     }
 
     // ---- 圖片去背編輯器邏輯 ----
@@ -2081,7 +2377,7 @@
           remainingSeconds = 0;
           updateTimerDisplay();
           speech.textContent = '時間到了！！快回來看看～';
-          if (Notification.permission === 'granted') {
+          if ('Notification' in window && Notification.permission === 'granted') {
             new Notification('小貓提醒', { body: '時間到了！休息一下或檢查任務吧～' });
           }
         }
@@ -2230,13 +2526,13 @@
         }
       };
 
-      const handleMove = (e) => {
+      const updateTargetFromPoint = (clientX, clientY) => {
         const rect = wrapEl.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
 
-        const dx = e.clientX - centerX;
-        const dy = e.clientY - centerY;
+        const dx = clientX - centerX;
+        const dy = clientY - centerY;
         const distance = Math.hypot(dx, dy);
 
         if (distance < maxDistance && distance > 0) {
@@ -2261,6 +2557,16 @@
         }
       };
 
+      const handleMove = (e) => {
+        updateTargetFromPoint(e.clientX, e.clientY);
+      };
+
+      const handleTouchMove = (e) => {
+        if (e.touches && e.touches[0]) {
+          updateTargetFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      };
+
       const handleLeave = () => {
         if (isTracking) {
           isTracking = false;
@@ -2273,6 +2579,8 @@
       };
 
       doc.addEventListener('mousemove', handleMove, { passive: true });
+      doc.addEventListener('touchmove', handleTouchMove, { passive: true });
+      doc.addEventListener('touchend', handleLeave, { passive: true });
       doc.addEventListener('mouseleave', handleLeave);
 
       return {
@@ -2282,6 +2590,8 @@
         },
         destroy() {
           doc.removeEventListener('mousemove', handleMove);
+          doc.removeEventListener('touchmove', handleTouchMove);
+          doc.removeEventListener('touchend', handleLeave);
           doc.removeEventListener('mouseleave', handleLeave);
           if (rafId !== null) {
             win.cancelAnimationFrame(rafId);
@@ -2748,7 +3058,7 @@
     render();
     startCatAutonomousMove();
 
-    if (Notification.permission === 'default') {
+    if ('Notification' in window && Notification.permission === 'default') {
       Notification.requestPermission();
     }
   </script>
